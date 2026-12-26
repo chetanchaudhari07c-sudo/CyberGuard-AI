@@ -1,0 +1,9 @@
+
+fastapi
+uvicorn[standard]
+pydantic
+ollama
+httpx
+python-jose[cryptography]
+passlib[bcrypt]
+itsdangerous

@@ -1,0 +1,406 @@
+
+/* =========================================
+   CYBERGUARD AI - MODERN CHAT HISTORY UI
+   Version 3.6.0
+   Clean ChatGPT Style Design
+========================================= */
+
+/* MAIN CHAT LAYOUT */
+
+.chat-layout {
+    display: grid;
+    grid-template-columns: 305px minmax(0, 1fr);
+    gap: 20px;
+    width: 100%;
+    align-items: stretch;
+    min-height: 650px;
+}
+
+/* CHAT HISTORY PANEL */
+
+.chat-history-panel {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    max-height: 700px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+/* HEADER */
+
+.chat-history-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.chat-history-header h3 {
+    font-size: 19px;
+    font-weight: 700;
+    color: #172033;
+    margin: 0;
+}
+
+/* NEW CHAT BUTTON */
+
+.new-chat-btn {
+    background: #2563eb;
+    color: #ffffff;
+    border: none;
+    padding: 10px 13px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+.new-chat-btn:hover {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2);
+}
+
+/* SEARCH */
+
+.chat-search {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 13px;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    outline: none;
+    margin-bottom: 16px;
+    font-size: 13px;
+    background: #f9fafb;
+    color: #1f2937;
+    transition: all 0.2s ease;
+}
+
+.chat-search:focus {
+    border-color: #3b82f6;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* HISTORY LIST */
+
+.chat-history-list {
+    overflow-y: auto;
+    overflow-x: hidden;
+    flex: 1;
+    min-height: 100px;
+    padding-right: 4px;
+}
+
+/* SCROLLBAR */
+
+.chat-history-list::-webkit-scrollbar {
+    width: 5px;
+}
+
+.chat-history-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.chat-history-list::-webkit-scrollbar-thumb {
+    background: #d1d5db;
+    border-radius: 10px;
+}
+
+.chat-history-list::-webkit-scrollbar-thumb:hover {
+    background: #9ca3af;
+}
+
+/* EMPTY / LOADING MESSAGE */
+
+.history-empty,
+.chat-history-empty {
+    text-align: center;
+    color: #9ca3af;
+    font-size: 13px;
+    padding: 25px 8px;
+}
+
+/* =========================================
+   DATABASE CHAT HISTORY ROWS
+========================================= */
+
+/* Each conversation row */
+
+#chat-history-list > div {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 7px !important;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 5px 6px !important;
+    margin-bottom: 5px !important;
+    border: 1px solid transparent;
+    border-radius: 10px !important;
+    background: transparent;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+/* Hover */
+
+#chat-history-list > div:hover {
+    background: #f3f6fb !important;
+    border-color: #e8edf5;
+}
+
+/* Active conversation */
+
+#chat-history-list > div.active {
+    background: #eaf2ff !important;
+    border-color: #d5e5ff !important;
+}
+
+/* Conversation title button */
+
+#chat-history-list > div > button:first-child {
+    flex: 1 !important;
+    min-width: 0 !important;
+    width: auto !important;
+    display: block !important;
+    text-align: left !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    color: #374151 !important;
+    border: none !important;
+    border-radius: 7px !important;
+    padding: 10px 9px !important;
+    margin: 0 !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    line-height: 1.5 !important;
+    cursor: pointer;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    box-shadow: none !important;
+    transition: color 0.2s ease;
+}
+
+#chat-history-list > div > button:first-child:hover {
+    color: #2563eb !important;
+}
+
+/* Delete conversation button */
+
+#chat-history-list > div > button:last-child {
+    flex: 0 0 30px !important;
+    width: 30px !important;
+    min-width: 30px !important;
+    height: 30px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    border-radius: 7px !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    color: #9ca3af !important;
+    font-size: 19px !important;
+    font-weight: 400 !important;
+    cursor: pointer;
+    opacity: 0.65;
+    box-shadow: none !important;
+    transition: all 0.2s ease;
+}
+
+#chat-history-list > div > button:last-child:hover {
+    background: #fee2e2 !important;
+    color: #dc2626 !important;
+    opacity: 1;
+}
+
+/* Compatibility with older class names */
+
+.chat-history-item,
+.chat-history-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 7px;
+    padding: 7px;
+    margin-bottom: 5px;
+    border-radius: 10px;
+    transition: background 0.2s ease;
+}
+
+.chat-history-item:hover,
+.chat-history-row:hover {
+    background: #f3f6fb;
+}
+
+.chat-history-item.active,
+.chat-history-row.active {
+    background: #eaf2ff;
+}
+
+.chat-history-title,
+.chat-history-open {
+    flex: 1;
+    min-width: 0;
+    text-align: left;
+    border: none;
+    background: transparent;
+    color: #374151;
+    padding: 9px;
+    cursor: pointer;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 13px;
+}
+
+.delete-chat-btn,
+.chat-history-delete,
+.history-delete-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    min-width: 30px;
+    height: 30px;
+    padding: 0;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    color: #9ca3af;
+    cursor: pointer;
+    font-size: 18px;
+    opacity: 0.7;
+    transition: all 0.2s ease;
+}
+
+.delete-chat-btn:hover,
+.chat-history-delete:hover,
+.history-delete-btn:hover {
+    background: #fee2e2;
+    color: #dc2626;
+    opacity: 1;
+}
+
+/* =========================================
+   MAIN CHAT PANEL
+========================================= */
+
+.chat-main-panel {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* CHAT HEADER */
+
+.chat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+}
+
+.chat-header h2 {
+    font-size: 21px;
+}
+
+.chat-header p {
+    font-size: 13px;
+    margin-top: 5px;
+    color: #9ca3af;
+}
+
+/* CLEAR CHAT BUTTON */
+
+.clear-chat-btn {
+    background: #fee2e2;
+    color: #dc2626;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 14px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 700;
+    transition: all 0.2s ease;
+}
+
+.clear-chat-btn:hover {
+    background: #fecaca;
+    transform: translateY(-1px);
+}
+
+/* CHAT BOX */
+
+.chat-main-panel .chat-box {
+    flex: 1;
+    min-height: 400px;
+    max-height: 520px;
+    overflow-y: auto;
+    border-radius: 14px;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1100px) {
+    .chat-layout {
+        grid-template-columns: 270px minmax(0, 1fr);
+        gap: 14px;
+    }
+}
+
+@media (max-width: 900px) {
+    .chat-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .chat-history-panel {
+        max-height: 300px;
+    }
+
+    .chat-history-list {
+        max-height: 175px;
+    }
+
+    .chat-main-panel .chat-box {
+        min-height: 350px;
+    }
+}
+
+@media (max-width: 500px) {
+    .chat-history-panel {
+        padding: 13px;
+        max-height: 280px;
+    }
+
+    .chat-history-header {
+        flex-wrap: wrap;
+    }
+
+    .chat-header h2 {
+        font-size: 18px;
+    }
+
+    .chat-main-panel .chat-box {
+        min-height: 320px;
+    }
+
+    .new-chat-btn {
+        padding: 9px 10px;
+    }
+}

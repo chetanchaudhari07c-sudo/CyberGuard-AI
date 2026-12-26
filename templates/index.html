@@ -1,0 +1,1719 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberGuard AI | Security Center</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="/static/chat-history.css">
+    <link rel="stylesheet" href="/static/learning-center.css">
+
+    <style>
+        .voice-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+
+        .voice-btn {
+            border: none;
+            border-radius: 12px;
+            padding: 11px 16px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            background: #2563eb;
+            color: white;
+        }
+
+        .voice-btn:hover { opacity: 0.88; }
+        .voice-btn.active { background: #dc2626; }
+
+        .voice-status {
+            font-size: 13px;
+            color: #64748b;
+            margin-top: 8px;
+        }
+
+        .voice-settings {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .voice-settings select {
+            padding: 8px;
+            border-radius: 8px;
+        }
+
+        /* Learning Center layout */
+        #learning { width: 100%; min-width: 0; }
+
+        #learning .learning-section-description {
+            color: var(--text-secondary, #64748b);
+            line-height: 1.7;
+            margin-bottom: 18px;
+        }
+
+        #learning .learning-section-panel { padding: 22px; }
+
+        #learning .learning-resource-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 17px;
+            margin-top: 20px;
+        }
+
+        #learning .learning-resource {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            padding: 19px;
+            margin: 0;
+            border: 1px solid #e2e8f0;
+            border-radius: 15px;
+            background: var(--card-bg, #fff);
+            overflow-wrap: anywhere;
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+
+        #learning .learning-resource:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 22px rgba(15, 23, 42, .08);
+        }
+
+        #learning .learning-resource h3 {
+            font-size: 16px;
+            line-height: 1.45;
+            margin: 0 0 9px;
+        }
+
+        #learning .learning-resource p {
+            font-size: 13px;
+            line-height: 1.65;
+            margin: 5px 0;
+            color: var(--text-secondary, #64748b);
+        }
+
+        #learning .learning-resource a {
+            display: inline-block;
+            width: fit-content;
+            margin-top: auto;
+            padding-top: 14px;
+            color: #2563eb;
+            font-weight: 700;
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        #learning .learning-resource a:hover {
+            text-decoration: underline;
+        }
+
+        #learning .learning-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        #learning .learning-filters {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        #learning .learning-filters select {
+            flex: 1 1 180px;
+            min-width: 0;
+            min-height: 43px;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+        }
+
+        #learning #learning-search {
+            width: 100%;
+            box-sizing: border-box;
+            min-height: 45px;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            margin: 12px 0;
+        }
+
+        #learning .learning-filters button {
+            min-height: 43px;
+            padding: 10px 17px;
+            border: none;
+            border-radius: 10px;
+            background: #2563eb;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        #learning .progress-track {
+            width: 100%;
+            height: 11px;
+            background: #e2e8f0;
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 14px 0;
+        }
+
+        #learning .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #2563eb, #06b6d4);
+            border-radius: 20px;
+            transition: width .35s ease;
+        }
+
+        #learning .roadmap-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        #learning .roadmap-card {
+            min-width: 0;
+            padding: 20px;
+            border: 1px solid #e2e8f0;
+            border-radius: 15px;
+            background: var(--card-bg, #fff);
+        }
+
+        #learning .roadmap-details { margin-top: 15px; }
+
+        #learning .roadmap-details summary {
+            cursor: pointer;
+            color: #2563eb;
+            font-weight: 700;
+            padding: 10px 0;
+        }
+
+        #learning .roadmap-content {
+            padding-top: 10px;
+            line-height: 1.7;
+        }
+
+        #learning .roadmap-content a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        #learning .roadmap-step {
+            display: flex;
+            gap: 12px;
+            margin: 14px 0;
+        }
+
+        #learning .roadmap-step > span {
+            flex: 0 0 34px;
+            width: 34px;
+            height: 34px;
+            display: grid;
+            place-items: center;
+            border-radius: 9px;
+            background: #eff6ff;
+            color: #2563eb;
+            font-weight: 800;
+        }
+
+        #learning .roadmap-step > div { min-width: 0; }
+
+        #learning .roadmap-step p {
+            margin: 4px 0;
+            color: var(--text-secondary, #64748b);
+            font-size: 13px;
+        }
+
+        #learning .roadmap-project,
+        #learning .roadmap-outcome {
+            padding: 14px;
+            margin-top: 14px;
+            border-radius: 11px;
+            background: #f1f5f9;
+        }
+
+        #learning .roadmap-footer {
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 14px;
+            background: #eff6ff;
+        }
+
+        #learning .learning-tag {
+            display: inline-block;
+            width: fit-content;
+            padding: 6px 10px;
+            border-radius: 20px;
+            background: #eff6ff;
+            color: #1d4ed8;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        @media (max-width: 1000px) {
+            #learning .learning-resource-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            #learning .learning-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 650px) {
+            #learning .learning-resource-grid,
+            #learning .learning-grid,
+            #learning .roadmap-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            #learning .learning-section-panel,
+            #learning .panel {
+                padding: 15px;
+            }
+
+            #learning .learning-filters {
+                flex-direction: column;
+            }
+
+            #learning .learning-filters select,
+            #learning .learning-filters button {
+                width: 100%;
+                flex: 1 1 auto;
+            }
+
+            #learning #learning-search { font-size: 16px; }
+        }
+    </style>
+</head>
+
+<body>
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <h2>🛡️ Cyber<span>Guard AI</span></h2>
+
+        <p class="menu-title">MAIN MENU</p>
+
+        <nav>
+            <button class="nav-btn active" onclick="showSection('dashboard', this)">📊 Dashboard</button>
+            <button class="nav-btn" onclick="showSection('chatbot', this)">🤖 AI Assistant</button>
+            <button class="nav-btn" onclick="showSection('url-checker', this)">🔗 URL Checker</button>
+            <button class="nav-btn" onclick="showSection('password-checker', this)">🔐 Password Checker</button>
+            <button class="nav-btn" onclick="showSection('email-analyzer', this)">📧 Email Analyzer</button>
+            <button class="nav-btn" onclick="showSection('learning', this)">🎓 Learning Center</button>
+            <button class="nav-btn" onclick="showSection('about', this)">ℹ️ About Project</button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            ● Security Center Online
+            <br>
+            <small>CyberGuard AI v3.5.2</small>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <div>
+                <h1 id="page-title">Security Dashboard</h1>
+                <p>Your personal AI-powered cybersecurity center</p>
+            </div>
+
+            <span class="status">● System Ready</span>
+
+            <span class="developer-credit">Developed by Chetan Chaudhari</span>
+
+            <button type="button" class="logout-btn" onclick="logoutUser()">🚪 Logout</button>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="section active">
+            <div class="welcome">
+                <h2>Welcome, <span id="welcome-user-name">User</span>! 🛡️</h2>
+                <p>
+                    Your AI-powered cybersecurity assistant.
+                    Check suspicious URLs, evaluate password strength,
+                    analyze suspicious emails and build your cybersecurity skills.
+                </p>
+
+                <div class="developer-info">
+                    <h3>Cybersecurity. Simplified.</h3>
+                    <p>Explore the tools from the menu to get started.</p>
+                    <p class="developer-name">
+                        <strong>Project Developer:</strong> Chetan Chaudhari
+                    </p>
+                </div>
+            </div>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <p>Total URL Scans</p>
+                    <h3 id="total-scans">0</h3>
+                    <strong>All scans</strong>
+                </div>
+                <div class="stat-card">
+                    <p>Low Risk</p>
+                    <h3 id="safe-scans">0</h3>
+                    <strong>Lower risk</strong>
+                </div>
+                <div class="stat-card">
+                    <p>Medium Risk</p>
+                    <h3 id="medium-scans">0</h3>
+                    <strong>Be cautious</strong>
+                </div>
+                <div class="stat-card">
+                    <p>High Risk</p>
+                    <h3 id="high-scans">0</h3>
+                    <strong>Review carefully</strong>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>Recent URL Scan History</h2>
+                <div id="scan-history" class="result">No URL scans available yet.</div>
+            </div>
+        </section>
+
+        <!-- AI ASSISTANT -->
+        <section id="chatbot" class="section">
+            <div class="chat-layout">
+
+                <aside class="chat-history-panel">
+                    <div class="chat-history-header">
+                        <h3>💬 Chat History</h3>
+                        <button type="button" class="new-chat-btn" onclick="startNewChat()">+ New Chat</button>
+                    </div>
+
+                    <input
+                        type="search"
+                        id="chat-search"
+                        class="chat-search"
+                        placeholder="🔎 Search conversations..."
+                        oninput="searchChatHistory()">
+
+                    <div id="chat-history-list" class="chat-history-list">
+                        <p class="history-empty">Loading conversations...</p>
+                    </div>
+                </aside>
+
+                <div class="panel chat-main-panel">
+                    <div class="chat-header">
+                        <div>
+                            <h2>🤖 CyberGuard AI Assistant</h2>
+                            <p>Ask questions about cybersecurity, online safety and threats.</p>
+                        </div>
+
+                        <button type="button" class="clear-chat-btn" onclick="clearChat()">Clear Chat</button>
+                    </div>
+
+                    <div id="chat-box" class="chat-box">
+                        <div class="bot-message">
+                            👋 Hello! Welcome to CyberGuard AI.
+                            <br><br>
+                            How can I help you with cybersecurity today?
+                        </div>
+                    </div>
+
+                    <div class="input-area">
+                        <button
+                            type="button"
+                            class="attach-btn"
+                            id="attach-btn"
+                            onclick="triggerFileUpload()"
+                            title="Upload images or files">+</button>
+
+                        <input
+                            type="file"
+                            id="chat-file-input"
+                            accept=".png,.jpg,.jpeg,.webp,.pdf,.txt,.docx,.csv,.py,.js,.html,.css,.java,.json"
+                            multiple
+                            hidden
+                            onchange="handleFileSelection(event)">
+
+                        <input
+                            id="user-input"
+                            type="text"
+                            placeholder="Message CyberGuard AI..."
+                            autocomplete="off"
+                            onkeydown="if(event.key === 'Enter') sendMessage()">
+
+                        <button type="button" id="chat-send-btn" onclick="sendMessage()">Send ➤</button>
+                    </div>
+
+                    <div id="attachment-preview" class="attachment-preview"></div>
+
+                    <!-- VOICE ASSISTANT -->
+                    <div class="voice-controls">
+                        <button type="button" id="voice-btn" class="voice-btn" onclick="toggleVoiceAssistant()">
+                            🎙️ Start Voice
+                        </button>
+
+                        <button type="button" id="voice-stop-btn" class="voice-btn" onclick="stopVoiceAssistant()">
+                            ⏹ Stop Voice
+                        </button>
+
+                        <button type="button" class="voice-btn" onclick="toggleSpeechOutput()" id="speech-output-btn">
+                            🔊 Voice Output: ON
+                        </button>
+                    </div>
+
+                    <div class="voice-settings">
+                        <label for="voice-language">Recognition language:</label>
+                        <select id="voice-language">
+                            <option value="en-IN">English (India)</option>
+                            <option value="hi-IN">Hindi</option>
+                            <option value="mr-IN">Marathi</option>
+                            <option value="en-US">English (US)</option>
+                        </select>
+                    </div>
+
+                    <p id="voice-status" class="voice-status">
+                        Voice assistant ready. Click Start Voice to speak.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- URL CHECKER -->
+        <section id="url-checker" class="section">
+            <div class="panel">
+                <h2>🔗 Phishing URL Security Checker</h2>
+                <p>Enter a complete website URL to check for suspicious patterns.</p>
+
+                <input id="url-input" type="url" placeholder="https://example.com">
+                <button onclick="checkURL()">Analyze URL</button>
+
+                <div id="url-result" class="result">
+                    Your URL security report will appear here.
+                </div>
+            </div>
+        </section>
+
+        <!-- PASSWORD CHECKER -->
+        <section id="password-checker" class="section">
+            <div class="panel">
+                <h2>🔐 Password Security Checker</h2>
+                <p>
+                    Check password strength using basic local rules.
+                    Avoid entering a password you currently use.
+                </p>
+
+                <input
+                    id="password-input"
+                    type="password"
+                    placeholder="Enter a sample password"
+                    autocomplete="new-password">
+
+                <button onclick="checkPassword()">Check Password</button>
+
+                <div id="password-result" class="result">
+                    Password assessment will appear here.
+                </div>
+            </div>
+
+            <div class="panel password-advisor">
+                <h2>🎲 Secure Password Generator</h2>
+                <p>Generate a random 20-character password on this device.</p>
+
+                <div class="generated-password-row">
+                    <input id="generated-password" type="text" readonly placeholder="Generated password">
+                    <button onclick="generateSecurePassword()">Generate</button>
+                    <button onclick="copyGeneratedPassword()">Copy</button>
+                </div>
+
+                <p id="generator-message"></p>
+            </div>
+        </section>
+
+        <!-- EMAIL ANALYZER -->
+        <section id="email-analyzer" class="section">
+            <div class="panel">
+                <h2>📧 Email Threat Analyzer</h2>
+                <p>
+                    Paste suspicious email text for an AI-based phishing risk assessment.
+                    Remove private information first.
+                </p>
+
+                <textarea id="email-input" placeholder="Paste email content here..."></textarea>
+
+                <button onclick="analyzeEmail()">Analyze Email</button>
+
+                <div id="email-result" class="result">
+                    Email analysis will appear here.
+                </div>
+            </div>
+        </section>
+
+        <!-- LEARNING CENTER -->
+        <section id="learning" class="section">
+
+            <div class="panel">
+                <h2>🎓 Cybersecurity Learning & Career Hub</h2>
+                <p>
+                    Build your cybersecurity skills through online courses,
+                    career roadmaps, internships, certifications and practical labs.
+                    Explore learning opportunities from beginner to advanced levels.
+                </p>
+            </div>
+
+            <!-- LEARNING DASHBOARD -->
+            <div class="panel learning-dashboard">
+                <h2>📊 My Learning Dashboard</h2>
+                <p>Track your cybersecurity learning journey.</p>
+
+                <div class="learning-grid">
+                    <div class="lesson">
+                        <h3>🔖 Saved Resources</h3>
+                        <strong id="saved-count">0</strong>
+                        <p>Resources saved for later</p>
+                    </div>
+
+                    <div class="lesson">
+                        <h3>✅ Completed Resources</h3>
+                        <strong id="completed-count">0</strong>
+                        <p>Resources completed</p>
+                    </div>
+
+                    <div class="lesson">
+                        <h3>🏆 Certifications Completed</h3>
+                        <strong id="certification-count">0</strong>
+                        <p>Certification resources marked complete</p>
+                    </div>
+                </div>
+
+                <div class="lesson">
+                    <h3>🎯 Overall Learning Progress</h3>
+                    <div class="progress-track">
+                        <div id="learning-progress-bar" class="progress-fill" style="width:0%"></div>
+                    </div>
+                    <p id="learning-progress-text">0% Completed</p>
+                </div>
+
+                <div class="lesson">
+                    <h3>🔖 My Saved Resources</h3>
+                    <div id="saved-resources"><p>No saved resources yet.</p></div>
+                </div>
+
+                <div class="lesson">
+                    <h3>✅ My Completed Resources</h3>
+                    <div id="completed-resources"><p>No completed resources yet.</p></div>
+                </div>
+            </div>
+
+            <!-- SEARCH AND FILTERS -->
+            <div class="panel learning-filter-panel">
+                <h2>🔎 Find Learning Resources</h2>
+
+                <input
+                    type="text"
+                    id="learning-search"
+                    placeholder="Search courses, internships, certifications..."
+                    oninput="filterLearningResources()">
+
+                <div class="learning-filters">
+                    <select id="learning-type" onchange="filterLearningResources()">
+                        <option value="all">All Categories</option>
+                        <option value="course">Online Courses</option>
+                        <option value="internship">Internships</option>
+                        <option value="certification">Certifications</option>
+                        <option value="practice">Practice Labs</option>
+                    </select>
+
+                    <select id="learning-price" onchange="filterLearningResources()">
+                        <option value="all">Free & Paid</option>
+                        <option value="free">Free</option>
+                        <option value="paid">Paid</option>
+                    </select>
+
+                    <button type="button" onclick="resetLearningFilters()">Reset Filters</button>
+                </div>
+
+                <p id="learning-results-count">Showing all resources</p>
+            </div>
+
+            <!-- CATEGORY INTRODUCTION -->
+            <div class="learning-grid">
+                <div class="lesson">
+                    <h3>📚 Online Courses</h3>
+                    <p>Learn cybersecurity from beginner to advanced levels.</p>
+                    <span class="learning-tag">Free & Paid</span>
+                </div>
+
+                <div class="lesson">
+                    <h3>🗺️ Career Roadmaps</h3>
+                    <p>Follow step-by-step cybersecurity career paths.</p>
+                    <span class="learning-tag">Career Guidance</span>
+                </div>
+
+                <div class="lesson">
+                    <h3>💼 Internships</h3>
+                    <p>Explore cybersecurity internship opportunities.</p>
+                    <span class="learning-tag">Opportunities Vary</span>
+                </div>
+
+                <div class="lesson">
+                    <h3>🏆 Certifications</h3>
+                    <p>Explore professional cybersecurity certifications.</p>
+                    <span class="learning-tag">Free & Paid</span>
+                </div>
+
+                <div class="lesson">
+                    <h3>💻 Practice Labs</h3>
+                    <p>Improve your skills through hands-on challenges.</p>
+                    <span class="learning-tag">Practical Learning</span>
+                </div>
+            </div>
+
+            <!-- ONLINE COURSES -->
+            <div class="panel learning-section-panel">
+                <h2>📚 Online Cybersecurity Courses</h2>
+                <p class="learning-section-description">
+                    Learn cybersecurity, networking, cloud security, ethical hacking and programming.
+                </p>
+
+                <div class="learning-resource-grid">
+
+                    <article class="lesson learning-resource" data-type="course" data-price="free">
+                        <h3>Cisco Networking Academy</h3>
+                        <p>Networking and cybersecurity fundamentals.</p>
+                        <p><strong>Price:</strong> Free learning options</p>
+                        <a href="https://www.netacad.com/" target="_blank" rel="noopener noreferrer">Visit Platform ↗</a>
+                    </article>
+
+                    <article class="lesson learning-resource" data-type="course" data-price="free">
+                        <h3>Cisco Skills for All</h3>
+                        <p>Beginner-friendly networking and cybersecurity courses.</p>
+                        <p><strong>Price:</strong> Free courses available</p>
+                        <a href="https://skillsforall.com/" target="_blank" rel="noopener noreferrer">Visit Platform ↗</a>
+                    </article>
+
+                    <article class="lesson learning-resource" data-type="course" data-price="free">
+                        <h3>Fortinet Training Institute</h3>
+                        <p>Network security, threat awareness and security operations.</p>
+                        <p><strong>Price:</strong> Free training options</p>
+                        <a href="https://training.fortinet.com/" target="_blank" rel="noopener noreferrer">Visit Platform ↗</a>
+                    </article>
+
+                    <article class="lesson learning-resource" data-type="course" data-price="paid">
+                        <h3>Google Cybersecurity Certificate</h3>
+                        <p>Linux, Python, security operations and threat analysis.</p>
+                        <p><strong>Price:</strong> Paid subscription</p>
+                        <a href="https://grow.google/certificates/cybersecurity/" target="_blank" rel="noopener noreferrer">Visit Platform ↗</a>
+                    </article>
+
+                    <article class="lesson learning-resource" data-type="course" data-price="free">
+                        <h3>IBM SkillsBuild</h3>
+                        <p>Explore cybersecurity, AI and professional technology skills.</p>
+                        <p><strong>Price:</strong> Free learning options</p>
+                        <a href="https://skillsbuild.org/" target="_blank" rel="noopener noreferrer">Visit Platform ↗</a>
+                    </article>
+
+                    <article class="lesson learning-resource" data-type="course" data-price="free">
+                        <h3>Microsoft Learn</h3>
+                        <p>Learn security, identity, cloud and Microsoft technologies.</p>
+                        <p><strong>Price:</strong> Free learning content</p>
+                        <a href="https://learn.microsoft.com/en-us/training/browse/?terms=security" target="_blank" rel="noopener noreferrer">Visit Platform ↗</a>
+                    </article>
+
+                    <article class="lesson learning-resource" data-type="course" data-price="all">
+                        <h3>AWS Skill Builder</h3>
+                        <p>Cloud computing, cloud security and AWS fundamentals.</p>
+                        <p><strong>Price:</strong> Free and paid options</p>
+                        <a href="https://skillbuilder.aws/" target="_blank" rel="noopener noreferrer">Visit Platform ↗</a>
+                    </article>
+
+                    <article class="lesson learning-resource" data-type="course" data-price="all">
+                        <h3>Google Cloud Skills Boost</h3>
+                        <p>Cloud infrastructure, security and hands-on cloud learning.</p>
+                        <p><strong>Price:</strong> Free and paid options</p>
+                        <a href="https://www.cloudskillsboost.google/" target="_blank" rel="noopener noreferrer">Visit Platform ↗</a>
+                    </article>
+
+                    <article class="lesson learning-resource" data-type="course" data-price="free">
+                        <h3>NPTEL</h3>
+                        <p>Academic courses in computer science and related subjects.</p>
+                        <p><strong>Price:</strong> Free learning; optional paid exams</p>
+                        <a href="https://nptel.ac.in/" target="_blank" rel="noopener noreferrer">Visit Platform ↗</a>
+                    </article>
+
+                    <article class="lesson learning-resource" data-type="course" data-price="free">
+                        <h3>SWAYAM</h3>
+                        <p>Online courses from Indian universities and institutions.</p>
+                        <p><strong>Price:</strong> Free learning; exam fees may apply</p>
+                        <a href="https://swayam.gov.in/" target="_blank" rel="noopener noreferrer">Visit Platform ↗</a>
+                    </article>
+
+                    <article class="lesson learning-resource" data-type="course" data-price="all">
+                        <h3>Coursera</h3>
+                        <p>Cybersecurity courses from universities and companies.</p>
+                        <p><strong>Price:</strong> Free and paid options vary</p>
+                        <a href="https://www.coursera.org/" target="_blank" rel="noopener noreferrer">Visit Platform ↗</a>
+                    </article>
+
+                    <article class="lesson learning-resource" data-type="course" data-price="all">
+                        <h3>edX</h3>
+                        <p>Explore computer science, security and technology courses.</p>
+                        <p><strong>Price:</strong> Free and paid options vary</p>
+                        <a href="https://www.edx.org/" target="_blank" rel="noopener noreferrer">Visit Platform ↗</a>
+                    </article>
+
+                    <article class="lesson learning-resource" data-type="course" data-price="all">
+                        <h3>Cybrary</h3>
+                        <p>Cybersecurity learning paths and professional training.</p>
+                        <p><strong>Price:</strong> Free and paid options</p>
+                        <a href="https://www.cybrary.it/" target="_blank" rel="noopener noreferrer">Visit Platform ↗</a>
+                    </article>
+
+                    <article class="lesson learning-resource" data-type="course" data-price="free">
+                        <h3>SANS Cyber Aces</h3>
+                        <p>Learn essential cybersecurity and technical fundamentals.</p>
+                        <p><strong>Price:</strong> Free learning resources</p>
+                        <a href="https://www.sans.org/cyberaces/" target="_blank" rel="noopener noreferrer">Visit Platform ↗</a>
+                    </article>
+
+                    <article class="lesson learning-resource" data-type="course" data-price="free">
+                        <h3>OpenLearn</h3>
+                        <p>Free introductory learning across computing and technology.</p>
+                        <p><strong>Price:</strong> Free</p>
+                        <a href="https://www.open.edu/openlearn/" target="_blank" rel="noopener noreferrer">Visit Platform ↗</a>
+                    </article>
+
+                </div>
+            </div>
+
+            <!-- CAREER ROADMAPS -->
+            <div class="panel career-roadmaps">
+                <div class="roadmap-heading">
+                    <span class="roadmap-label">CAREER DEVELOPMENT</span>
+                    <h2>🧭 Cybersecurity Career Roadmaps</h2>
+                    <p>Choose a career path and follow a structured learning journey.</p>
+                </div>
+
+                <div class="roadmap-grid">
+
+                    <article class="roadmap-card">
+                        <div class="roadmap-card-top">
+                            <span class="roadmap-icon">🛡️</span>
+                            <span class="roadmap-level beginner">Beginner</span>
+                        </div>
+                        <h3>Cybersecurity Beginner</h3>
+                        <p class="roadmap-description">Build foundations in computers, networking and security.</p>
+                        <div class="roadmap-meta">
+                            <span>⏳ 6–8 Weeks</span>
+                            <span>🎯 Foundation Path</span>
+                        </div>
+
+                        <details class="roadmap-details">
+                            <summary>Explore Complete Roadmap</summary>
+                            <div class="roadmap-content">
+                                <div class="roadmap-step"><span>01</span><div><h4>Computer Fundamentals</h4><p>Understand operating systems, hardware and software.</p></div></div>
+                                <div class="roadmap-step"><span>02</span><div><h4>Networking</h4><p>Learn IP, DNS, HTTP/HTTPS, TCP/IP and firewalls.</p></div></div>
+                                <div class="roadmap-step"><span>03</span><div><h4>Linux Fundamentals</h4><p>Learn terminal commands, permissions and directories.</p></div></div>
+                                <div class="roadmap-step"><span>04</span><div><h4>Security Fundamentals</h4><p>Study CIA triad, authentication, encryption and malware.</p></div></div>
+                                <div class="roadmap-step"><span>05</span><div><h4>Python Fundamentals</h4><p>Learn variables, loops, functions and basic automation.</p></div></div>
+                                <div class="roadmap-step"><span>06</span><div><h4>Hands-on Practice</h4><p>Complete beginner Linux and cybersecurity exercises.</p></div></div>
+
+                                <h4>Recommended Platforms</h4>
+                                <ul>
+                                    <li><a href="https://www.netacad.com/" target="_blank" rel="noopener noreferrer">Cisco Academy</a></li>
+                                    <li><a href="https://overthewire.org/wargames/" target="_blank" rel="noopener noreferrer">OverTheWire</a></li>
+                                    <li><a href="https://tryhackme.com/" target="_blank" rel="noopener noreferrer">TryHackMe</a></li>
+                                    <li><a href="https://training.fortinet.com/" target="_blank" rel="noopener noreferrer">Fortinet</a></li>
+                                </ul>
+
+                                <div class="roadmap-project"><h4>💡 Portfolio Project</h4><p>Create a network security awareness guide.</p></div>
+                                <div class="roadmap-outcome"><strong>Career Opportunities</strong><p>IT Support Trainee, Security Intern, Junior Cybersecurity Trainee.</p></div>
+                            </div>
+                        </details>
+                    </article>
+
+                    <article class="roadmap-card">
+                        <div class="roadmap-card-top">
+                            <span class="roadmap-icon">💻</span>
+                            <span class="roadmap-level intermediate">Intermediate</span>
+                        </div>
+                        <h3>Ethical Hacker</h3>
+                        <p class="roadmap-description">Learn authorized security testing and vulnerability assessment.</p>
+                        <div class="roadmap-meta">
+                            <span>⏳ 4–6 Months</span>
+                            <span>🎯 Security Testing</span>
+                        </div>
+
+                        <details class="roadmap-details">
+                            <summary>Explore Complete Roadmap</summary>
+                            <div class="roadmap-content">
+                                <div class="roadmap-step"><span>01</span><div><h4>Networking and Linux</h4><p>Understand ports, protocols and Linux administration.</p></div></div>
+                                <div class="roadmap-step"><span>02</span><div><h4>Programming</h4><p>Learn Python, scripting and automation.</p></div></div>
+                                <div class="roadmap-step"><span>03</span><div><h4>Web Security</h4><p>Understand HTTP, sessions, authentication and common vulnerabilities.</p></div></div>
+                                <div class="roadmap-step"><span>04</span><div><h4>Security Tools</h4><p>Learn Nmap, Burp Suite and Wireshark in authorized labs.</p></div></div>
+                                <div class="roadmap-step"><span>05</span><div><h4>Vulnerability Assessment</h4><p>Identify, document and prioritize security weaknesses.</p></div></div>
+                                <div class="roadmap-step"><span>06</span><div><h4>Reporting</h4><p>Document findings and responsible security recommendations.</p></div></div>
+
+                                <h4>Recommended Platforms</h4>
+                                <ul>
+                                    <li><a href="https://portswigger.net/web-security" target="_blank" rel="noopener noreferrer">PortSwigger Academy</a></li>
+                                    <li><a href="https://tryhackme.com/" target="_blank" rel="noopener noreferrer">TryHackMe</a></li>
+                                    <li><a href="https://www.hackthebox.com/" target="_blank" rel="noopener noreferrer">Hack The Box</a></li>
+                                    <li><a href="https://owasp.org/" target="_blank" rel="noopener noreferrer">OWASP</a></li>
+                                </ul>
+
+                                <div class="roadmap-project"><h4>💡 Portfolio Project</h4><p>Create a vulnerability assessment report for an intentionally vulnerable practice application.</p></div>
+                                <div class="roadmap-outcome"><strong>Career Opportunities</strong><p>Junior Penetration Tester, Security Testing Intern.</p></div>
+                            </div>
+                        </details>
+                    </article>
+
+                    <article class="roadmap-card">
+                        <div class="roadmap-card-top">
+                            <span class="roadmap-icon">📊</span>
+                            <span class="roadmap-level intermediate">Intermediate</span>
+                        </div>
+                        <h3>SOC Analyst</h3>
+                        <p class="roadmap-description">Develop skills in security monitoring, log analysis and incident response.</p>
+                        <div class="roadmap-meta">
+                            <span>⏳ 3–5 Months</span>
+                            <span>🎯 Blue Team</span>
+                        </div>
+
+                        <details class="roadmap-details">
+                            <summary>Explore Complete Roadmap</summary>
+                            <div class="roadmap-content">
+                                <div class="roadmap-step"><span>01</span><div><h4>Networking</h4><p>Understand network traffic, protocols and ports.</p></div></div>
+                                <div class="roadmap-step"><span>02</span><div><h4>Security Fundamentals</h4><p>Learn malware, phishing and access control.</p></div></div>
+                                <div class="roadmap-step"><span>03</span><div><h4>Log Analysis</h4><p>Understand Windows Event Logs and Linux logs.</p></div></div>
+                                <div class="roadmap-step"><span>04</span><div><h4>SIEM Fundamentals</h4><p>Learn how SIEM platforms collect and analyze security events.</p></div></div>
+                                <div class="roadmap-step"><span>05</span><div><h4>Threat Detection</h4><p>Understand indicators of compromise and threat intelligence.</p></div></div>
+                                <div class="roadmap-step"><span>06</span><div><h4>Incident Response</h4><p>Learn identification, containment and recovery.</p></div></div>
+
+                                <h4>Recommended Platforms</h4>
+                                <ul>
+                                    <li><a href="https://www.splunk.com/en_us/training.html" target="_blank" rel="noopener noreferrer">Splunk Training</a></li>
+                                    <li><a href="https://learn.microsoft.com/en-us/training/" target="_blank" rel="noopener noreferrer">Microsoft Learn</a></li>
+                                    <li><a href="https://tryhackme.com/" target="_blank" rel="noopener noreferrer">TryHackMe</a></li>
+                                    <li><a href="https://attack.mitre.org/" target="_blank" rel="noopener noreferrer">MITRE ATT&CK</a></li>
+                                </ul>
+
+                                <div class="roadmap-project"><h4>💡 Portfolio Project</h4><p>Create a sample SOC investigation using security logs.</p></div>
+                                <div class="roadmap-outcome"><strong>Career Opportunities</strong><p>SOC Analyst Level 1, Security Operations Intern.</p></div>
+                            </div>
+                        </details>
+                    </article>
+
+                    <article class="roadmap-card">
+                        <div class="roadmap-card-top">
+                            <span class="roadmap-icon">☁️</span>
+                            <span class="roadmap-level advanced">Advanced</span>
+                        </div>
+                        <h3>Cloud Security Engineer</h3>
+                        <p class="roadmap-description">Learn cloud infrastructure, identity management and cloud security.</p>
+                        <div class="roadmap-meta">
+                            <span>⏳ 4–6 Months</span>
+                            <span>🎯 Cloud Security</span>
+                        </div>
+
+                        <details class="roadmap-details">
+                            <summary>Explore Complete Roadmap</summary>
+                            <div class="roadmap-content">
+                                <div class="roadmap-step"><span>01</span><div><h4>Cloud Fundamentals</h4><p>Understand cloud computing and service models.</p></div></div>
+                                <div class="roadmap-step"><span>02</span><div><h4>Cloud Networking</h4><p>Learn virtual networks, subnets and routing.</p></div></div>
+                                <div class="roadmap-step"><span>03</span><div><h4>Identity Management</h4><p>Understand roles, permissions, least privilege and MFA.</p></div></div>
+                                <div class="roadmap-step"><span>04</span><div><h4>Cloud Security Services</h4><p>Explore encryption, key management and storage protection.</p></div></div>
+                                <div class="roadmap-step"><span>05</span><div><h4>Monitoring</h4><p>Learn cloud logging, security alerts and compliance.</p></div></div>
+                                <div class="roadmap-step"><span>06</span><div><h4>Cloud Project</h4><p>Design a secure cloud environment with monitoring.</p></div></div>
+
+                                <h4>Recommended Platforms</h4>
+                                <ul>
+                                    <li><a href="https://aws.amazon.com/training/" target="_blank" rel="noopener noreferrer">AWS Training</a></li>
+                                    <li><a href="https://learn.microsoft.com/en-us/azure/" target="_blank" rel="noopener noreferrer">Microsoft Azure</a></li>
+                                    <li><a href="https://cloud.google.com/learn" target="_blank" rel="noopener noreferrer">Google Cloud</a></li>
+                                </ul>
+
+                                <div class="roadmap-project"><h4>💡 Portfolio Project</h4><p>Design a secure cloud architecture with identity controls.</p></div>
+                                <div class="roadmap-outcome"><strong>Career Opportunities</strong><p>Cloud Security Intern, Junior Cloud Security Engineer.</p></div>
+                            </div>
+                        </details>
+                    </article>
+
+                    <article class="roadmap-card">
+                        <div class="roadmap-card-top">
+                            <span class="roadmap-icon">🔬</span>
+                            <span class="roadmap-level advanced">Advanced</span>
+                        </div>
+                        <h3>Digital Forensics Analyst</h3>
+                        <p class="roadmap-description">Learn digital evidence handling and forensic investigation.</p>
+                        <div class="roadmap-meta">
+                            <span>⏳ 3–5 Months</span>
+                            <span>🎯 Investigation</span>
+                        </div>
+
+                        <details class="roadmap-details">
+                            <summary>Explore Complete Roadmap</summary>
+                            <div class="roadmap-content">
+                                <div class="roadmap-step"><span>01</span><div><h4>Operating Systems</h4><p>Understand Windows, Linux, file systems and processes.</p></div></div>
+                                <div class="roadmap-step"><span>02</span><div><h4>Digital Evidence</h4><p>Learn preservation, integrity and chain of custody.</p></div></div>
+                                <div class="roadmap-step"><span>03</span><div><h4>Disk Forensics</h4><p>Understand disk images, deleted files and metadata.</p></div></div>
+                                <div class="roadmap-step"><span>04</span><div><h4>Forensic Tools</h4><p>Explore Autopsy and The Sleuth Kit.</p></div></div>
+                                <div class="roadmap-step"><span>05</span><div><h4>Network Forensics</h4><p>Learn packet analysis and investigation fundamentals.</p></div></div>
+                                <div class="roadmap-step"><span>06</span><div><h4>Investigation Reporting</h4><p>Document evidence and prepare investigation reports.</p></div></div>
+
+                                <h4>Recommended Platforms</h4>
+                                <ul>
+                                    <li><a href="https://www.autopsy.com/" target="_blank" rel="noopener noreferrer">Autopsy</a></li>
+                                    <li><a href="https://www.sleuthkit.org/" target="_blank" rel="noopener noreferrer">The Sleuth Kit</a></li>
+                                    <li><a href="https://www.nist.gov/" target="_blank" rel="noopener noreferrer">NIST</a></li>
+                                </ul>
+
+                                <div class="roadmap-project"><h4>💡 Portfolio Project</h4><p>Analyze a sample forensic image and create a documented report.</p></div>
+                                <div class="roadmap-outcome"><strong>Career Opportunities</strong><p>Digital Forensics Intern, Junior Forensics Analyst.</p></div>
+                            </div>
+                        </details>
+                    </article>
+
+                </div>
+
+                <div class="roadmap-footer">
+                    <h3>💡 Career Guidance</h3>
+                    <p>
+                        Start with networking, Linux and security fundamentals.
+                        Then choose a specialization based on your interests.
+                        Practice in authorized labs and build projects to demonstrate your skills.
+                    </p>
+                    <p><strong>Note:</strong> Learning durations are approximate estimates.</p>
+                </div>
+            </div>
+
+            <!-- INTERNSHIPS -->
+            <div class="panel learning-section-panel">
+                <h2>💼 Internships & Career Opportunities</h2>
+                <p class="learning-section-description">
+                    Explore internship portals, company career pages and virtual work experiences.
+                    Availability changes, so check official portals.
+                </p>
+
+                <div class="learning-resource-grid">
+
+                    <article class="lesson learning-resource" data-type="internship" data-price="all">
+                        <h3>AICTE Internship Portal</h3>
+                        <p>Explore student internships across technical fields.</p>
+                        <p><strong>Type:</strong> Opportunities vary</p>
+                        <a href="https://internship.aicte-india.org/" target="_blank" rel="noopener noreferrer">Explore Opportunities ↗</a>
+                    </article>
+
+                    <article class="lesson learning-resource" data-type="internship" data-price="all">
+                        <h3>Internshala</h3>
+                        <p>Search cybersecurity and ethical hacking internships.</p>
+                        <p><strong>Type:</strong> Paid and unpaid listings may be available</p>
+                        <a href="https://internshala.com/" target="_blank" rel="noopener noreferrer">Explore Opportunities ↗</a>
+                    </article>
+
+                    <article class="lesson learning-resource" data-type="internship" data-price="all">
+                        <h3>LinkedIn Jobs</h3>
+                        <p>Find remote, on-site and stipend-based opportunities.</p>
+                        <p><strong>Type:</strong> Opportunities vary</p>
+                        <a href="https://www.linkedin.com/jobs/" target="_blank" rel="noopener noreferrer">Explore Opportunities ↗</a>
+                    </article>
+
+                    <article class="lesson learning-resource" data-type="internship" data-price="all">
+                        <h3>Naukri</h3>
+                        <p>Search cybersecurity internships and entry-level roles.</p>
+                        <p><strong>Type:</strong> Opportunities vary</p>
+                        <a href="https://www.naukri.com/" target="_blank" rel="noopener noreferrer">Explore Opportunities ↗</a>
+                    </article>
+
+                    <article class="lesson learning-resource" data-type="internship" data-price="all">
+                        <h3>Wellfound</h3>
+                        <p>Explore startup and technology opportunities.</p>
+                        <p><strong>Type:</strong> Opportunities vary</p>
+                        <a href="https://wellfound.com/jobs" target="_blank" rel="noopener noreferrer">Explore Opportunities ↗</a>
+                    </article>
+
+                    <article class="lesson learning-resource" data-type="internship" data-price="all">
+                        <h3>Indeed India</h3>
+                        <p>Search security analyst and IT internships.</p>
+                        <p><strong>Type:</strong> Opportunities vary</p>
+                        <a href="https://in.indeed.com/" target="_blank" rel="noopener noreferrer">Explore Opportunities ↗</a>
+                    </article>
+
+                    <article class="lesson learning-resource" data-type="internship" data-price="all">
+                        <h3>Google Careers</h3>
+                        <p>Explore technology internships and student opportunities.</p>
+                        <p><strong>Type:</strong> Opportunities vary</p>
+                        <a href="https://www.google.com/about/careers/applications/jobs/results/" target="_blank" rel="noopener noreferrer">Explore Careers ↗</a>
+                    </article>
+
+                    <article class="lesson learning-resource" data-type="internship" data-price="all">
+                        <h3>Microsoft Careers</h3>
+                        <p>Explore student programs and security-related roles.</p>
+                        <p><strong>Type:</strong> Opportunities vary</p>
+                        <a href="https://careers.microsoft.com/" target="_blank" rel="noopener noreferrer">Explore Careers ↗</a>
+                    </article>
+
+                    <article class="lesson learning-resource" data-type="internship" data-price="all">
+                        <h3>Amazon Jobs</h3>
+                        <p>Search technology internships and security-related roles.</p>
+                        <p><strong>Type:</strong> Opportunities vary</p>
+                        <a href="https://www.amazon.jobs/" target="_blank" rel="noopener noreferrer">Explore Careers ↗</a>
+                    </article>
+
+                    <article class="lesson learning-resource" data-type="internship" data-price="all">
+                        <h3>Cisco Careers</h3>
+                        <p>Explore networking, security and technology opportunities.</p>
+                        <p><strong>Type:</strong> Opportunities vary</p>
+                        <a href="https://jobs.cisco.com/" target="_blank" rel="noopener noreferrer">Explore Careers ↗</a>
+                    </article>
+
+                    <article class="lesson learning-resource" data-type="internship" data-price="all">
+                        <h3>IBM Careers</h3>
+                        <p>Explore student opportunities in technology and cybersecurity.</p>
+                        <p><strong>Type:</strong> Opportunities vary</p>
+                        <a href="https://www.ibm.com/careers/" target="_blank" rel="noopener noreferrer">Explore Careers ↗</a>
+                    </article>
+
+                    <article class="lesson learning-resource" data-type="internship" data-price="all">
+                        <h3>DRDO Careers</h3>
+                        <p>Check official recruitment and student-related announcements.</p>
+                        <p><strong>Type:</strong> Check official notifications</p>
+                        <a href="https://www.drdo.gov.in/careers" target="_blank" rel="noopener noreferrer">Explore Careers ↗</a>
+                    </article>
+
+                    <article class="lesson learning-resource" data-type="internship" data-price="all">
+                        <h3>ISRO Careers</h3>
+                        <p>Check official opportunities and recruitment announcements.</p>
+                        <p><strong>Type:</strong> Check official notifications</p>
+                        <a href="https://www.isro.gov.in/Careers.html" target="_blank" rel="noopener noreferrer">Explore Careers ↗</a>
+                    </article>
+
+                    <article class="lesson learning-resource" data-type="internship" data-price="free">
+                        <h3>Forage Virtual Experience</h3>
+                        <p>Complete virtual job simulations from participating companies.</p>
+                        <p><strong>Price:</strong> Free experiences available</p>
+                        <a href="https://www.theforage.com/" target="_blank" rel="noopener noreferrer">Start Experience ↗</a>
+                    </article>
+
+                    <article class="lesson learning-resource" data-type="internship" data-price="all">
+                        <h3>MLH Fellowship</h3>
+                        <p>Explore project-based technology fellowship opportunities.</p>
+                        <p><strong>Type:</strong> Program availability varies</p>
+                        <a href="https://fellowship.mlh.io/" target="_blank" rel="noopener noreferrer">Explore Fellowship ↗</a>
+                    </article>
+
+                </div>
+            </div>
+
+            <!-- CERTIFICATIONS -->
+            <div class="panel learning-section-panel">
+                <h2>🏆 Professional Cybersecurity Certifications</h2>
+                <p class="learning-section-description">
+                    Explore recognized certifications and official training paths.
+                    Check exam fees and eligibility on provider websites.
+                </p>
+
+                <div class="learning-resource-grid">
+
+                    <article class="lesson learning-resource" data-type="certification" data-price="paid">
+                        <h3>CompTIA Security+</h3>
+                        <p>Foundational security concepts, threats and risk management.</p>
+                        <p><strong>Type:</strong> Paid exam</p>
+                        <a href="https://www.comptia.org/certifications/security" target="_blank" rel="noopener noreferrer">View Certification ↗</a>
+                    </article>
+
+                    <article class="lesson learning-resource" data-type="certification" data-price="all">
+                        <h3>ISC2 Certified in Cybersecurity</h3>
+                        <p>Entry-level cybersecurity knowledge and professional foundations.</p>
+                        <p><strong>Type:</strong> Check current training and exam terms</p>
+                        <a href="https://www.isc2.org/certifications/cc" target="_blank" rel="noopener noreferrer">View Certification ↗</a>
+                    </article>
+
+                    <article class="lesson learning-resource" data-type="certification" data-price="all">
+                        <h3>Fortinet Certifications</h3>
+                        <p>Network security and Fortinet technology certification paths.</p>
+                        <p><strong>Type:</strong> Training and exam options vary</p>
+                        <a href="https://www.fortinet.com/training-certification" target="_blank" rel="noopener noreferrer">View Certification ↗</a>
+                    </article>
+
+                    <article class="lesson learning-resource" data-type="certification" data-price="paid">
+                        <h3>Cisco Cybersecurity Certifications</h3>
+                        <p>Explore cybersecurity and security operations certifications.</p>
+                        <p><strong>Type:</strong> Exam fees may apply</p>
+                        <a href="https://www.cisco.com/site/us/en/learn/training-certifications/certifications/index.html" target="_blank" rel="noopener noreferrer">View Certification ↗</a>
+                    </article>
+
+                    <article class="lesson learning-resource" data-type="certification" data-price="paid">
+                        <h3>Certified Ethical Hacker (CEH)</h3>
+                        <p>Explore ethical hacking and security testing certification.</p>
+                        <p><strong>Type:</strong> Paid training and exam options</p>
+                        <a href="https://www.eccouncil.org/train-certify/certified-ethical-hacker-ceh/" target="_blank" rel="noopener noreferrer">View Certification ↗</a>
+                    </article>
+
+                    <article class="lesson learning-resource" data-type="certification" data-price="paid">
+                        <h3>Microsoft Security Certifications</h3>
+                        <p>Explore security, identity and compliance credentials.</p>
+                        <p><strong>Type:</strong> Exam fees may apply</p>
+                        <a href="https://learn.microsoft.com/en-us/credentials/browse/?credential_types=certification&products=security" target="_blank" rel="noopener noreferrer">View Certification ↗</a>
+                    </article>
+
+                    <article class="lesson learning-resource" data-type="certification" data-price="paid">
+                        <h3>AWS Certified Security – Specialty</h3>
+                        <p>Validate advanced AWS cloud security knowledge.</p>
+                        <p><strong>Type:</strong> Paid exam</p>
+                        <a href="https://aws.amazon.com/certification/certified-security-specialty/" target="_blank" rel="noopener noreferrer">View Certification ↗</a>
+                    </article>
+
+                    <article class="lesson learning-resource" data-type="certification" data-price="paid">
+                        <h3>GIAC Certifications</h3>
+                        <p>Explore specialist certifications in security and incident response.</p>
+                        <p><strong>Type:</strong> Paid options</p>
+                        <a href="https://www.giac.org/" target="_blank" rel="noopener noreferrer">View Certification ↗</a>
+                    </article>
+
+                    <article class="lesson learning-resource" data-type="certification" data-price="paid">
+                        <h3>Google Cybersecurity Certificate</h3>
+                        <p>Structured beginner learning in cybersecurity and security operations.</p>
+                        <p><strong>Type:</strong> Paid subscription</p>
+                        <a href="https://grow.google/certificates/cybersecurity/" target="_blank" rel="noopener noreferrer">View Certificate ↗</a>
+                    </article>
+
+                </div>
+            </div>
+
+            <!-- PRACTICE LABS -->
+            <div class="panel learning-section-panel">
+                <h2>💻 Hands-on Cybersecurity Practice Labs</h2>
+                <p class="learning-section-description">
+                    Practice in legal, authorized environments. Never test systems without permission.
+                </p>
+
+                <div class="learning-resource-grid">
+
+                    <article class="lesson learning-resource" data-type="practice" data-price="all">
+                        <h3>TryHackMe</h3>
+                        <p>Guided cybersecurity rooms for beginners and advanced learners.</p>
+                        <p><strong>Price:</strong> Free and paid options</p>
+                        <a href="https://tryhackme.com/" target="_blank" rel="noopener noreferrer">Start Practicing ↗</a>
+                    </article>
+
+                    <article class="lesson learning-resource" data-type="practice" data-price="all">
+                        <h3>Hack The Box</h3>
+                        <p>Practice penetration testing and defensive security in labs.</p>
+                        <p><strong>Price:</strong> Free and paid options</p>
+                        <a href="https://www.hackthebox.com/" target="_blank" rel="noopener noreferrer">Start Practicing ↗</a>
+                    </article>
+
+                    <article class="lesson learning-resource" data-type="practice" data-price="free">
+                        <h3>OverTheWire</h3>
+                        <p>Improve Linux and command-line skills through wargames.</p>
+                        <p><strong>Price:</strong> Free</p>
+                        <a href="https://overthewire.org/wargames/" target="_blank" rel="noopener noreferrer">Start Practicing ↗</a>
+                    </article>
+
+                    <article class="lesson learning-resource" data-type="practice" data-price="free">
+                        <h3>PortSwigger Web Security Academy</h3>
+                        <p>Learn web security through interactive vulnerability labs.</p>
+                        <p><strong>Price:</strong> Free</p>
+                        <a href="https://portswigger.net/web-security" target="_blank" rel="noopener noreferrer">Start Practicing ↗</a>
+                    </article>
+
+                    <article class="lesson learning-resource" data-type="practice" data-price="free">
+                        <h3>OWASP Juice Shop</h3>
+                        <p>Practice web application security using an intentionally vulnerable app.</p>
+                        <p><strong>Price:</strong> Free and open source</p>
+                        <a href="https://owasp.org/www-project-juice-shop/" target="_blank" rel="noopener noreferrer">Explore Project ↗</a>
+                    </article>
+
+                    <article class="lesson learning-resource" data-type="practice" data-price="free">
+                        <h3>picoCTF</h3>
+                        <p>Learn cybersecurity through beginner-friendly CTF challenges.</p>
+                        <p><strong>Price:</strong> Free</p>
+                        <a href="https://picoctf.org/" target="_blank" rel="noopener noreferrer">Start Challenges ↗</a>
+                    </article>
+
+                    <article class="lesson learning-resource" data-type="practice" data-price="all">
+                        <h3>CyberDefenders</h3>
+                        <p>Practice blue-team skills, threat hunting and digital forensics.</p>
+                        <p><strong>Price:</strong> Free and paid options</p>
+                        <a href="https://cyberdefenders.org/" target="_blank" rel="noopener noreferrer">Start Practicing ↗</a>
+                    </article>
+
+                    <article class="lesson learning-resource" data-type="practice" data-price="all">
+                        <h3>Blue Team Labs Online</h3>
+                        <p>Develop defensive security and incident investigation skills.</p>
+                        <p><strong>Price:</strong> Free and paid options</p>
+                        <a href="https://blueteamlabs.online/" target="_blank" rel="noopener noreferrer">Start Practicing ↗</a>
+                    </article>
+
+                    <article class="lesson learning-resource" data-type="practice" data-price="free">
+                        <h3>Root-Me</h3>
+                        <p>Practice security challenges across different technical areas.</p>
+                        <p><strong>Price:</strong> Free options</p>
+                        <a href="https://www.root-me.org/" target="_blank" rel="noopener noreferrer">Start Practicing ↗</a>
+                    </article>
+
+                    <article class="lesson learning-resource" data-type="practice" data-price="free">
+                        <h3>VulnHub</h3>
+                        <p>Explore vulnerable virtual machines for authorized practice.</p>
+                        <p><strong>Price:</strong> Free resources</p>
+                        <a href="https://www.vulnhub.com/" target="_blank" rel="noopener noreferrer">Explore Labs ↗</a>
+                    </article>
+
+                    <article class="lesson learning-resource" data-type="practice" data-price="free">
+                        <h3>pwn.college</h3>
+                        <p>Learn systems security and low-level computing through challenges.</p>
+                        <p><strong>Price:</strong> Free learning options</p>
+                        <a href="https://pwn.college/" target="_blank" rel="noopener noreferrer">Start Learning ↗</a>
+                    </article>
+
+                    <article class="lesson learning-resource" data-type="practice" data-price="free">
+                        <h3>Malware-Traffic-Analysis.net</h3>
+                        <p>Study network traffic and malware analysis exercises.</p>
+                        <p><strong>Price:</strong> Free learning resources</p>
+                        <a href="https://www.malware-traffic-analysis.net/" target="_blank" rel="noopener noreferrer">Explore Resources ↗</a>
+                    </article>
+
+                </div>
+            </div>
+
+            <!-- REMINDER -->
+            <div class="panel">
+                <h2>🛡️ Learning Center Reminder</h2>
+                <p>
+                    Prices, certificate eligibility and internship availability can change.
+                    Always check official websites before applying or making a payment.
+                    Search using terms like Cybersecurity Intern, SOC Analyst Intern,
+                    Security Analyst, Penetration Testing and Cloud Security.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- ABOUT PROJECT -->
+        <section id="about" class="section">
+            <div class="panel">
+                <h2>ℹ️ About CyberGuard AI</h2>
+
+                <p>
+                    CyberGuard AI is an AI-powered cybersecurity learning and
+                    awareness project designed to help users understand common
+                    online security risks.
+                </p>
+
+                <div class="lesson">
+                    <h3>Core Features</h3>
+                    <p>➤ AI cybersecurity assistant</p>
+                    <p>➤ Multilingual voice assistant</p>
+                    <p>➤ Pattern-based URL risk analysis</p>
+                    <p>➤ Basic password strength checker and secure password generator</p>
+                    <p>➤ AI-assisted email threat analysis</p>
+                    <p>➤ Cybersecurity courses, roadmaps, internships, certifications and practice labs</p>
+                </div>
+
+                <div class="lesson">
+                    <h3>Technology Stack</h3>
+                    <p>Frontend: HTML, CSS and JavaScript</p>
+                    <p>Backend: Python and FastAPI</p>
+                    <p>AI: Ollama with Llama 3.2</p>
+                    <p>Voice: Browser Speech Recognition and Speech Synthesis</p>
+                </div>
+
+                <div class="lesson developer-card">
+                    <h3>👨‍💻 Project Developer</h3>
+                    <p><strong>Chetan Chaudhari</strong></p>
+                    <p>S.Y. B.Tech – Artificial Intelligence and Data Science</p>
+                </div>
+
+                <div class="lesson">
+                    <h3>Important Disclaimer</h3>
+                    <p>
+                        CyberGuard AI provides preliminary educational assessments.
+                        It is not a replacement for professional security tools
+                        or expert security audits.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<!-- EXISTING APPLICATION JAVASCRIPT -->
+<script src="/static/script.js"></script>
+
+<!-- VOICE ASSISTANT -->
+<script>
+let voiceRecognition = null;
+let voiceAssistantActive = false;
+let speechOutputEnabled = true;
+let voiceWaitingForResponse = false;
+
+function setVoiceStatus(message) {
+    const status = document.getElementById("voice-status");
+    if (status) status.textContent = message;
+}
+
+function toggleSpeechOutput() {
+    speechOutputEnabled = !speechOutputEnabled;
+
+    const button = document.getElementById("speech-output-btn");
+
+    if (button) {
+        button.textContent = speechOutputEnabled
+            ? "🔊 Voice Output: ON"
+            : "🔇 Voice Output: OFF";
+    }
+
+    if (!speechOutputEnabled && window.speechSynthesis) {
+        window.speechSynthesis.cancel();
+    }
+}
+
+function speakAIResponse(text) {
+    if (!speechOutputEnabled || !("speechSynthesis" in window)) return;
+    if (!text || !text.trim()) return;
+
+    window.speechSynthesis.cancel();
+
+    const cleanText = text
+        .replace(/```[\s\S]*?```/g, " Code block omitted. ")
+        .replace(/https?:\/\/\S+/g, "link")
+        .replace(/[#*_`]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+
+    const utterance = new SpeechSynthesisUtterance(cleanText);
+    utterance.lang = detectSpeechLanguage(cleanText);
+    utterance.rate = 1;
+    utterance.pitch = 1;
+    utterance.volume = 1;
+
+    utterance.onstart = function() {
+        setVoiceStatus("🔊 CyberGuard AI is speaking...");
+    };
+
+    utterance.onend = function() {
+        if (voiceAssistantActive) {
+            setVoiceStatus("🎙️ Listening for your next question...");
+        } else {
+            setVoiceStatus("Voice response completed.");
+        }
+    };
+
+    utterance.onerror = function() {
+        setVoiceStatus("Voice output unavailable. Check your browser voice settings.");
+    };
+
+    window.speechSynthesis.speak(utterance);
+}
+
+function detectSpeechLanguage(text) {
+    const hindiPattern = /[\u0900-\u097F]/;
+
+    if (hindiPattern.test(text)) {
+        return document.getElementById("voice-language")?.value || "hi-IN";
+    }
+
+    return document.getElementById("voice-language")?.value || "en-IN";
+}
+
+function createVoiceRecognition() {
+    const SpeechRecognition =
+        window.SpeechRecognition ||
+        window.webkitSpeechRecognition;
+
+    if (!SpeechRecognition) {
+        setVoiceStatus(
+            "Speech recognition is not supported in this browser. Please use Chrome or Edge."
+        );
+        return null;
+    }
+
+    const recognition = new SpeechRecognition();
+
+    recognition.lang =
+        document.getElementById("voice-language")?.value || "en-IN";
+
+    recognition.continuous = false;
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
+
+    recognition.onstart = function() {
+        setVoiceStatus("🎙️ Listening... Speak now.");
+    };
+
+    recognition.onresult = function(event) {
+        const transcript =
+            event.results[event.results.length - 1][0].transcript;
+
+        if (!transcript || !transcript.trim()) return;
+
+        const input = document.getElementById("user-input");
+
+        if (input) {
+            input.value = transcript.trim();
+        }
+
+        setVoiceStatus("🧠 Processing: " + transcript);
+        voiceWaitingForResponse = true;
+        sendVoiceMessage();
+    };
+
+    recognition.onerror = function(event) {
+        if (event.error === "not-allowed") {
+            setVoiceStatus("Microphone permission denied. Allow microphone access.");
+        } else if (event.error === "no-speech") {
+            setVoiceStatus("No speech detected. Click Start Voice to try again.");
+        } else if (event.error !== "aborted") {
+            setVoiceStatus("Voice recognition error: " + event.error);
+        }
+    };
+
+    recognition.onend = function() {
+        if (!voiceAssistantActive || voiceWaitingForResponse) return;
+        setVoiceStatus("Voice recognition stopped.");
+    };
+
+    return recognition;
+}
+
+function toggleVoiceAssistant() {
+    if (voiceAssistantActive) {
+        stopVoiceAssistant();
+        return;
+    }
+
+    voiceRecognition = createVoiceRecognition();
+    if (!voiceRecognition) return;
+
+    voiceAssistantActive = true;
+
+    const button = document.getElementById("voice-btn");
+
+    if (button) {
+        button.textContent = "⏹ Stop Listening";
+        button.classList.add("active");
+    }
+
+    try {
+        voiceRecognition.start();
+    } catch (error) {
+        setVoiceStatus("Unable to start microphone. Please try again.");
+        stopVoiceAssistant();
+    }
+}
+
+function stopVoiceAssistant() {
+    voiceAssistantActive = false;
+    voiceWaitingForResponse = false;
+
+    if (voiceRecognition) {
+        try {
+            voiceRecognition.stop();
+        } catch (error) {}
+    }
+
+    if (window.speechSynthesis) {
+        window.speechSynthesis.cancel();
+    }
+
+    const button = document.getElementById("voice-btn");
+
+    if (button) {
+        button.textContent = "🎙️ Start Voice";
+        button.classList.remove("active");
+    }
+
+    setVoiceStatus("Voice assistant stopped.");
+}
+
+function sendVoiceMessage() {
+    const input = document.getElementById("user-input");
+
+    if (!input || !input.value.trim()) {
+        voiceWaitingForResponse = false;
+        return;
+    }
+
+    input.value = input.value.trim();
+
+    const chatBox = document.getElementById("chat-box");
+
+    const previousBotMessages = chatBox
+        ? chatBox.querySelectorAll(".bot-message").length
+        : 0;
+
+    const previousUserMessages = chatBox
+        ? chatBox.querySelectorAll(".user-message").length
+        : 0;
+
+    let completed = false;
+
+    const observer = new MutationObserver(function() {
+        if (!chatBox || completed) return;
+
+        const currentBotMessages =
+            chatBox.querySelectorAll(".bot-message");
+
+        const currentUserMessages =
+            chatBox.querySelectorAll(".user-message");
+
+        const newUserMessage =
+            currentUserMessages.length > previousUserMessages;
+
+        const newBotMessage =
+            currentBotMessages.length > previousBotMessages;
+
+        if (newUserMessage && newBotMessage) {
+            completed = true;
+            observer.disconnect();
+
+            const latestBotMessage =
+                currentBotMessages[currentBotMessages.length - 1];
+
+            const answer = latestBotMessage.innerText.trim();
+
+            if (answer) speakAIResponse(answer);
+
+            voiceWaitingForResponse = false;
+
+            if (voiceAssistantActive) {
+                setTimeout(startNextVoiceListening, 1000);
+            }
+        }
+    });
+
+    if (chatBox) {
+        observer.observe(chatBox, {
+            childList: true,
+            subtree: true,
+            characterData: true
+        });
+    }
+
+    sendMessage();
+
+    setTimeout(function() {
+        if (!completed) observer.disconnect();
+        voiceWaitingForResponse = false;
+    }, 180000);
+}
+
+function startNextVoiceListening() {
+    if (!voiceAssistantActive || voiceWaitingForResponse) return;
+
+    if (window.speechSynthesis && window.speechSynthesis.speaking) {
+        return;
+    }
+
+    voiceRecognition = createVoiceRecognition();
+    if (!voiceRecognition) return;
+
+    try {
+        voiceRecognition.start();
+    } catch (error) {
+        setVoiceStatus("Ready. Click Start Voice to continue.");
+    }
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+    const languageSelect = document.getElementById("voice-language");
+
+    if (languageSelect) {
+        languageSelect.addEventListener("change", function() {
+            if (voiceAssistantActive) {
+                stopVoiceAssistant();
+                setVoiceStatus("Language changed. Start Voice again.");
+            }
+        });
+    }
+});
+</script>
+
+<!-- LOGIN USER NAME + LOGOUT -->
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    loadDashboardUser();
+});
+
+async function loadDashboardUser() {
+    const welcomeName = document.getElementById("welcome-user-name");
+
+    try {
+        const response = await fetch("/auth/me", {
+            method: "GET",
+            credentials: "same-origin",
+            cache: "no-store"
+        });
+
+        if (response.status === 401 || response.status === 403) {
+            window.location.replace("/");
+            return;
+        }
+
+        if (!response.ok) {
+            throw new Error("Unable to load login details.");
+        }
+
+        const data = await response.json();
+        const user = data.user || data;
+
+        const userName =
+            user.full_name ||
+            user.name ||
+            user.username ||
+            data.full_name ||
+            data.name;
+
+        if (welcomeName && userName) {
+            welcomeName.textContent = userName;
+        } else {
+            console.error("User name was not found:", data);
+        }
+    } catch (error) {
+        console.error("Dashboard user loading error:", error);
+    }
+}
+
+async function logoutUser() {
+    const logoutButton = document.querySelector(".logout-btn");
+
+    if (logoutButton) {
+        logoutButton.disabled = true;
+        logoutButton.textContent = "Logging out...";
+    }
+
+    try {
+        const response = await fetch("/auth/logout", {
+            method: "POST",
+            credentials: "same-origin"
+        });
+
+        if (!response.ok) {
+            throw new Error("Logout request failed.");
+        }
+
+        window.location.replace("/");
+    } catch (error) {
+        console.error("Logout error:", error);
+        alert("Unable to log out. Please try again.");
+
+        if (logoutButton) {
+            logoutButton.disabled = false;
+            logoutButton.textContent = "🚪 Logout";
+        }
+    }
+}
+</script>
+
+<script src="/static/voice-assistant.js"></script>
+</body>
+</html>

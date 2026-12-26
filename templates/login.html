@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberGuard AI | Login</title>
+    <link rel="stylesheet" href="/static/style.css">
+
+    <script
+        src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+        async
+        defer>
+    </script>
+</head>
+
+<body class="login-page">
+
+    <div class="login-card">
+
+        <div class="login-logo">🛡️</div>
+
+        <h1>Welcome to CyberGuard AI</h1>
+
+        <p>Sign in to access your personal cybersecurity assistant.</p>
+
+        <div id="login-message" class="login-message"></div>
+
+        <form id="login-form">
+
+            <div class="form-group">
+                <label for="login-name">Full Name</label>
+                <input
+                    type="text"
+                    id="login-name"
+                    placeholder="Enter your full name"
+                    maxlength="60"
+                    autocomplete="name"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label for="login-email">Email Address</label>
+                <input
+                    type="email"
+                    id="login-email"
+                    placeholder="Enter your email address"
+                    autocomplete="email"
+                    required>
+            </div>
+
+            <div class="captcha-container">
+                <div
+                    class="cf-turnstile"
+                    data-sitekey="0x4AAAAAAHBQVcTn4W_XuhCr"
+                    data-theme="auto">
+                </div>
+            </div>
+
+            <button type="submit" id="login-btn">
+                Verify & Login
+            </button>
+
+        </form>
+
+        <div class="login-footer">
+            <p>🛡️ Protected by CyberGuard AI</p>
+            <p>Developed by Chetan Chaudhari</p>
+        </div>
+
+    </div>
+
+    <script src="/static/login.js"></script>
+
+</body>
+</html>

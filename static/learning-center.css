@@ -1,0 +1,286 @@
+
+/* =========================================
+   CYBERGUARD AI - LEARNING CENTER
+   Complete Responsive Stylesheet
+========================================= */
+
+#learning {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+#learning * {
+    box-sizing: border-box;
+}
+
+#learning .learning-header {
+    margin-bottom: 25px;
+}
+
+#learning .learning-header h2 {
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+#learning .learning-header p {
+    color: var(--text-secondary, #aab4c5);
+}
+
+/* Learning dashboard */
+
+#learning .learning-dashboard {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+#learning .learning-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    width: 100%;
+}
+
+#learning .lesson {
+    min-width: 0;
+    padding: 22px;
+    border-radius: 14px;
+    background: var(--card-bg, rgba(255,255,255,0.05));
+    border: 1px solid var(--border-color, rgba(255,255,255,0.1));
+    overflow-wrap: anywhere;
+}
+
+#learning .lesson h3 {
+    font-size: 16px;
+    margin: 0 0 14px;
+}
+
+#learning .lesson strong {
+    display: block;
+    font-size: 30px;
+    margin-bottom: 8px;
+    color: var(--primary-color, #38bdf8);
+}
+
+#learning .lesson p {
+    font-size: 13px;
+    color: var(--text-secondary, #aab4c5);
+    margin: 8px 0 0;
+}
+
+/* Progress bar */
+
+#learning .progress-track {
+    width: 100%;
+    height: 12px;
+    background: rgba(128,128,128,0.2);
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+#learning .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #2563eb, #22c55e);
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+/* Saved and completed resources */
+
+#learning #saved-resources,
+#learning #completed-resources {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+}
+
+#learning #saved-resources p,
+#learning #completed-resources p {
+    color: var(--text-secondary, #aab4c5);
+}
+
+/* Search and filters */
+
+#learning .learning-filters {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr auto;
+    gap: 12px;
+    align-items: center;
+    margin: 22px 0;
+}
+
+#learning .learning-filters input,
+#learning .learning-filters select {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 14px;
+    border-radius: 9px;
+    border: 1px solid var(--border-color, #444);
+    background: var(--input-bg, #151b2b);
+    color: var(--text-color, #fff);
+    outline: none;
+}
+
+#learning .learning-filters button {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    background: var(--primary-color, #2563eb);
+    color: white;
+}
+
+/* Resource sections */
+
+#learning .learning-category {
+    margin: 30px 0;
+}
+
+#learning .learning-category h2 {
+    font-size: 21px;
+    margin-bottom: 16px;
+}
+
+#learning .learning-category > p {
+    color: var(--text-secondary, #aab4c5);
+    margin-bottom: 18px;
+}
+
+#learning .learning-resources-grid,
+#learning .resources-grid,
+#learning .learning-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 18px;
+    width: 100%;
+}
+
+/* Individual resource cards */
+
+#learning .learning-resource {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 20px;
+    border-radius: 14px;
+    background: var(--card-bg, rgba(255,255,255,0.05));
+    border: 1px solid var(--border-color, rgba(255,255,255,0.1));
+    transition: transform 0.2s ease, border-color 0.2s ease;
+    overflow-wrap: anywhere;
+}
+
+#learning .learning-resource:hover {
+    transform: translateY(-3px);
+    border-color: var(--primary-color, #38bdf8);
+}
+
+#learning .learning-resource h3 {
+    font-size: 17px;
+    margin: 0 0 12px;
+}
+
+#learning .learning-resource p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-secondary, #aab4c5);
+}
+
+#learning .learning-resource a {
+    color: var(--primary-color, #38bdf8);
+    text-decoration: none;
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+#learning .learning-resource a:hover {
+    text-decoration: underline;
+}
+
+#learning .learning-resource button {
+    padding: 9px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color, #555);
+    background: rgba(37,99,235,0.15);
+    color: var(--text-color, #fff);
+    cursor: pointer;
+    margin: 10px 6px 0 0;
+}
+
+#learning .learning-resource button:hover {
+    background: var(--primary-color, #2563eb);
+}
+
+/* Roadmaps */
+
+#learning .roadmap-details {
+    margin: 14px 0;
+    padding: 18px;
+    border: 1px solid var(--border-color, rgba(255,255,255,0.1));
+    border-radius: 12px;
+    background: var(--card-bg, rgba(255,255,255,0.04));
+}
+
+#learning .roadmap-details summary {
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 16px;
+}
+
+#learning .roadmap-details p,
+#learning .roadmap-details li {
+    line-height: 1.7;
+    color: var(--text-secondary, #aab4c5);
+}
+
+/* Results count */
+
+#learning #learning-results-count {
+    margin: 15px 0;
+    color: var(--text-secondary, #aab4c5);
+}
+
+/* Responsive tablet */
+
+@media (max-width: 900px) {
+    #learning .learning-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #learning .learning-filters {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* Responsive mobile */
+
+@media (max-width: 600px) {
+    #learning .learning-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #learning .learning-filters {
+        grid-template-columns: 1fr;
+    }
+
+    #learning .learning-resources-grid,
+    #learning .resources-grid,
+    #learning .learning-cards {
+        grid-template-columns: 1fr;
+    }
+
+    #learning .lesson {
+        padding: 17px;
+    }
+
+    #learning .learning-header h2 {
+        font-size: 22px;
+    }
+
+    #learning .learning-resource {
+        padding: 16px;
+    }
+}

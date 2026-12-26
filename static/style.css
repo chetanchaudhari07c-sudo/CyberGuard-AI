@@ -1,0 +1,1977 @@
+
+/* =====================================
+   CYBERGUARD AI - MODERN DESIGN
+===================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #080f1e;
+    --sidebar: #101b30;
+    --panel: #142239;
+    --surface: #0b1425;
+    --border: #263650;
+    --primary: #38bdf8;
+    --primary-dark: #0284c7;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --green: #4ade80;
+}
+
+body {
+    font-family: 'Inter', Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    background: var(--bg);
+    color: var(--text);
+}
+
+.app {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 250px;
+    flex-shrink: 0;
+    background: var(--sidebar);
+    padding: 25px 18px;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid var(--border);
+}
+
+.sidebar h2 {
+    color: var(--primary);
+    font-size: 21px;
+    font-weight: 700;
+    margin-bottom: 45px;
+}
+
+.sidebar h2 span {
+    color: white;
+}
+
+.menu-title {
+    color: #64748b;
+    font-size: 11px;
+    margin-bottom: 15px;
+    letter-spacing: 2px;
+    font-weight: 600;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.nav-btn {
+    background: transparent;
+    color: #cbd5e1;
+    text-align: left;
+    padding: 14px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    transition: 0.2s ease;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+    background: #075985;
+    color: white;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    color: var(--green);
+    font-size: 12px;
+    line-height: 2;
+}
+
+.sidebar-bottom small {
+    color: #64748b;
+}
+
+/* MAIN CONTENT */
+
+.main-content {
+    flex: 1;
+    padding: 30px;
+    min-width: 0;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 15px;
+}
+
+.topbar h1 {
+    font-size: 26px;
+    font-weight: 700;
+    color: #f8fafc;
+    margin-bottom: 8px;
+}
+
+.topbar p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.status {
+    color: var(--green);
+    background: #123126;
+    padding: 10px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+/* SECTIONS */
+
+.section {
+    display: none;
+}
+
+.section.active {
+    display: block;
+}
+
+/* WELCOME SECTION */
+
+.welcome {
+    background: linear-gradient(120deg, #075985, #172554);
+    padding: 35px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+}
+
+.welcome h2 {
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.welcome p {
+    color: #dbeafe;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.developer-info {
+    margin-top: 25px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255,255,255,0.2);
+}
+
+.developer-info h3 {
+    color: white;
+    margin: 5px 0;
+}
+
+/* DASHBOARD CARDS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 22px;
+    border-radius: 12px;
+    transition: 0.25s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--primary);
+}
+
+.stat-card h3 {
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.stat-card p {
+    color: var(--muted);
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+.stat-card strong {
+    color: var(--primary);
+    font-size: 20px;
+}
+
+/* PANELS */
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 25px;
+    border-radius: 13px;
+    margin-bottom: 20px;
+}
+
+.panel h2 {
+    color: var(--primary);
+    font-size: 21px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.panel > p {
+    color: var(--muted);
+    font-size: 16px;
+    margin-bottom: 20px;
+    line-height: 1.75;
+}
+
+/* CHATBOT */
+
+.chat-box {
+    height: 380px;
+    overflow-y: auto;
+    background: var(--surface);
+    padding: 20px;
+    border-radius: 10px;
+    margin: 20px 0;
+}
+
+.bot-message,
+.user-message {
+    padding: 13px 16px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    max-width: 85%;
+    font-size: 16px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.bot-message {
+    background: #1e3a5f;
+    color: #f1f5f9;
+}
+
+.user-message {
+    background: #0369a1;
+    color: white;
+    margin-left: auto;
+}
+
+.input-area {
+    display: flex;
+    gap: 10px;
+}
+
+/* INPUTS */
+
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 14px;
+    background: var(--surface);
+    border: 1px solid #334155;
+    border-radius: 8px;
+    outline: none;
+    color: white;
+    font-family: inherit;
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(56,189,248,0.12);
+}
+
+select option {
+    background: var(--panel);
+    color: white;
+}
+
+textarea {
+    min-height: 150px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+/* BUTTONS */
+
+button {
+    padding: 13px 20px;
+    background: var(--primary-dark);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+button:hover {
+    background: #0369a1;
+    transform: translateY(-1px);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
+/* RESULTS */
+
+.result {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 8px;
+    background: var(--surface);
+    font-size: 16px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* LEARNING CARDS */
+
+.lesson {
+    background: var(--surface);
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 15px;
+    border-left: 3px solid var(--primary);
+}
+
+.lesson h3 {
+    margin-bottom: 10px;
+    color: #7dd3fc;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.lesson p {
+    color: #cbd5e1;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* CHAT HEADER */
+
+.chat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.chat-header h2 {
+    margin-bottom: 5px;
+}
+
+.chat-header p {
+    margin: 0;
+}
+
+.clear-chat-btn {
+    background: rgba(239, 68, 68, 0.12);
+    color: #ff7070;
+    border: 1px solid rgba(239, 68, 68, 0.35);
+}
+
+.clear-chat-btn:hover {
+    background: #dc2626;
+    color: white;
+}
+
+/* PASSWORD SECURITY ADVISOR */
+
+.password-advisor {
+    margin-top: 25px;
+}
+
+.password-input-group,
+.generated-password-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.password-input-group input,
+.generated-password-row input {
+    flex: 1;
+    min-width: 0;
+}
+
+.generated-password-row input {
+    font-family: monospace;
+    letter-spacing: 1px;
+}
+
+#generator-message {
+    margin-top: 12px;
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.password-disclaimer {
+    margin-top: 20px;
+    font-size: 13px;
+    opacity: 0.8;
+}
+
+.password-advisor .lesson p {
+    margin: 8px 0;
+}
+
+/* =====================================
+   LEARNING CENTER DESIGN
+===================================== */
+
+#learning {
+    animation: learningFade 0.35s ease;
+}
+
+@keyframes learningFade {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#learning .panel {
+    margin-bottom: 25px;
+}
+
+#learning .panel h2 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#learning .panel > p {
+    line-height: 1.8;
+}
+
+/* Learning category grid */
+
+.learning-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 18px;
+    margin: 22px 0 30px;
+}
+
+.learning-grid .lesson {
+    min-height: 155px;
+    margin-top: 0;
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--primary);
+    transition: 0.25s ease;
+}
+
+.learning-grid .lesson:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+.learning-grid .lesson h3 {
+    color: #7dd3fc;
+    font-size: 17px;
+}
+
+.learning-grid .lesson p {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+/* Category tags */
+
+.learning-tag {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: rgba(56,189,248,0.13);
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 600;
+    border: 1px solid rgba(56,189,248,0.2);
+}
+
+/* Search and filters */
+
+.learning-filter-panel {
+    background: linear-gradient(145deg, #142239, #101b30);
+    border: 1px solid #334155;
+}
+
+.learning-filter-panel input {
+    margin-top: 12px;
+    margin-bottom: 10px;
+}
+
+.learning-filters {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    align-items: center;
+}
+
+.learning-filters select {
+    margin-bottom: 0;
+    cursor: pointer;
+}
+
+.learning-filters button {
+    width: 100%;
+    min-height: 47px;
+    background: #164e63;
+    border: 1px solid #0e7490;
+}
+
+.learning-filters button:hover {
+    background: #0369a1;
+}
+
+#learning-results-count {
+    margin-top: 17px;
+    margin-bottom: 0;
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Individual learning resources */
+
+#learning .learning-resource {
+    position: relative;
+    padding: 22px;
+    margin-top: 15px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary-dark);
+    border-radius: 11px;
+    transition: 0.25s ease;
+}
+
+#learning .learning-resource:hover {
+    border-color: var(--primary);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 18px rgba(0,0,0,0.15);
+}
+
+#learning .learning-resource h3 {
+    color: #7dd3fc;
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+#learning .learning-resource p {
+    color: #cbd5e1;
+    font-size: 14px;
+    line-height: 1.75;
+    margin: 6px 0;
+}
+
+#learning .learning-resource strong {
+    color: #e2e8f0;
+}
+
+#learning .learning-resource a {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 9px 14px;
+    color: #7dd3fc;
+    background: rgba(2,132,199,0.12);
+    border: 1px solid rgba(56,189,248,0.25);
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+#learning .learning-resource a:hover {
+    color: white;
+    background: #0369a1;
+    border-color: var(--primary);
+}
+
+/* Roadmap cards */
+
+#learning .panel .lesson:not(.learning-resource) {
+    border: 1px solid var(--border);
+    border-left: 3px solid #8b5cf6;
+    transition: 0.2s ease;
+}
+
+#learning .panel .lesson:not(.learning-resource):hover {
+    border-left-color: var(--primary);
+    background: #101d32;
+}
+
+/* Learning reminder */
+
+#learning .panel:last-child {
+    background: linear-gradient(120deg, #142239, #102b40);
+    border-color: #075985;
+}
+
+#learning .panel:last-child p {
+    margin-bottom: 0;
+}
+
+/* Empty filter state */
+
+.learning-resource[style*="display: none"] {
+    display: none !important;
+}
+
+/* =====================================
+   PERSONAL LEARNING DASHBOARD
+===================================== */
+
+.learning-dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.learning-dashboard .lesson {
+    margin-top: 0;
+    min-height: 145px;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--primary);
+    transition: 0.2s ease;
+}
+
+.learning-dashboard .lesson:hover {
+    border-color: var(--primary);
+    transform: translateY(-3px);
+}
+
+.learning-dashboard .lesson strong {
+    display: block;
+    font-size: 30px;
+    margin: 12px 0;
+    color: var(--primary);
+}
+
+/* Progress bar */
+
+.progress-track {
+    width: 100%;
+    height: 12px;
+    background: #263650;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #0284c7, #4ade80);
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+/* Learning resource action buttons */
+
+.learning-resource-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.learning-resource-actions button {
+    padding: 9px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.save-resource-btn {
+    background: #2563eb;
+    color: white;
+}
+
+.save-resource-btn:hover {
+    background: #1d4ed8;
+}
+
+.complete-resource-btn {
+    background: #16a34a;
+    color: white;
+}
+
+.complete-resource-btn:hover {
+    background: #15803d;
+}
+
+/* Saved and completed resources */
+
+.saved-learning-item {
+    padding: 15px;
+    margin: 12px 0;
+    border-radius: 10px;
+    background: #0b1425;
+    border: 1px solid var(--border);
+    transition: 0.2s ease;
+}
+
+.saved-learning-item:hover {
+    border-color: var(--primary);
+}
+
+.saved-learning-item p {
+    text-transform: capitalize;
+    font-size: 13px;
+    margin-top: 5px;
+    color: var(--muted);
+}
+
+.saved-learning-item a {
+    color: #7dd3fc;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.saved-learning-item a:hover {
+    text-decoration: underline;
+}
+
+/* Developer attribution */
+
+.developer-name {
+    margin-top: 12px;
+    color: #dbeafe;
+}
+
+.developer-card {
+    border: 1px solid rgba(56, 189, 248, 0.35);
+}
+
+.developer-credit {
+    display: inline-block;
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: 600;
+    margin-left: 15px;
+    white-space: nowrap;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 1000px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .learning-filters {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .learning-filters button {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 800px) {
+    .app {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    .sidebar h2 {
+        margin-bottom: 20px;
+    }
+
+    .sidebar nav {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .sidebar-bottom {
+        margin-top: 20px;
+    }
+
+    .main-content {
+        padding: 18px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .input-area {
+        flex-direction: column;
+    }
+
+    .bot-message,
+    .user-message {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .learning-grid,
+    .learning-filters,
+    .learning-dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .learning-filters button {
+        grid-column: auto;
+    }
+
+    #learning .panel {
+        padding: 17px;
+    }
+
+    #learning .learning-resource {
+        padding: 16px;
+    }
+
+    .password-input-group,
+    .generated-password-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .password-input-group button,
+    .generated-password-row button {
+        width: 100%;
+    }
+
+    .welcome {
+        padding: 23px;
+    }
+
+    .welcome h2 {
+        font-size: 22px;
+    }
+
+    .developer-credit {
+        margin-left: 0;
+        margin-top: 8px;
+    }
+}
+/* FIX: My Saved Resources Card */
+#saved-resources {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+}
+
+#saved-resources .learning-resource {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    padding: 16px;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+#saved-resources .learning-resource h3,
+#saved-resources .learning-resource h4,
+#saved-resources .learning-resource h5 {
+    font-size: 19px !important;
+    line-height: 1.4;
+    overflow-wrap: break-word;
+    word-break: normal;
+    margin-bottom: 12px;
+}
+
+#saved-resources .learning-resource p {
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-wrap: break-word;
+}
+
+#saved-resources .learning-resource a {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+/* FIX: My Saved Resources Card */
+#saved-resources {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+}
+
+#saved-resources .learning-resource {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    padding: 16px;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+#saved-resources .learning-resource h3,
+#saved-resources .learning-resource h4,
+#saved-resources .learning-resource h5 {
+    font-size: 19px !important;
+    line-height: 1.4;
+    overflow-wrap: break-word;
+    word-break: normal;
+    margin-bottom: 12px;
+}
+
+#saved-resources .learning-resource p {
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-wrap: break-word;
+}
+
+#saved-resources .learning-resource a {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+/* =====================================
+   CYBERGUARD AI - PROFESSIONAL ROADMAPS
+===================================== */
+
+.roadmap-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    margin-top: 25px;
+}
+
+.roadmap-card {
+    min-width: 0;
+    padding: 22px;
+    border: 1px solid rgba(100, 150, 200, 0.2);
+    border-radius: 16px;
+    background: rgba(255,255,255,0.035);
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.roadmap-card:hover {
+    transform: translateY(-4px);
+    border-color: #38bdf8;
+}
+
+.roadmap-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.roadmap-icon {
+    font-size: 30px;
+}
+
+.roadmap-level {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.roadmap-level.beginner {
+    background: rgba(34,197,94,0.15);
+    color: #4ade80;
+}
+
+.roadmap-level.intermediate {
+    background: rgba(245,158,11,0.15);
+    color: #fbbf24;
+}
+
+.roadmap-level.advanced {
+    background: rgba(168,85,247,0.15);
+    color: #c084fc;
+}
+
+.roadmap-card h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.roadmap-description {
+    line-height: 1.6;
+    color: #aebdce;
+    margin-bottom: 16px;
+}
+
+.roadmap-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 15px 0;
+}
+
+.roadmap-meta span {
+    font-size: 12px;
+    padding: 7px 10px;
+    border-radius: 8px;
+    background: rgba(56,189,248,0.1);
+    color: #7dd3fc;
+}
+
+.roadmap-details {
+    margin-top: 18px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 15px;
+}
+
+.roadmap-details summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: #38bdf8;
+    padding: 8px 0;
+}
+
+.roadmap-content {
+    padding-top: 15px;
+    overflow-wrap: anywhere;
+}
+
+.roadmap-content h4 {
+    margin: 18px 0 12px;
+}
+
+.roadmap-content ul {
+    padding-left: 22px;
+    line-height: 2;
+}
+
+.roadmap-content a {
+    color: #38bdf8;
+    overflow-wrap: anywhere;
+}
+
+.roadmap-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    margin: 15px 0;
+}
+
+.roadmap-step > span {
+    min-width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    background: rgba(56,189,248,0.15);
+    color: #38bdf8;
+    font-weight: 700;
+}
+
+.roadmap-step h4 {
+    margin: 3px 0 5px;
+}
+
+.roadmap-step p {
+    line-height: 1.6;
+    color: #aebdce;
+}
+
+.roadmap-step strong {
+    display: block;
+    margin-top: 7px;
+    font-size: 13px;
+}
+
+.roadmap-project,
+.roadmap-outcome {
+    margin-top: 18px;
+    padding: 15px;
+    border-radius: 10px;
+    background: rgba(56,189,248,0.08);
+    border-left: 3px solid #38bdf8;
+}
+
+.roadmap-project h4,
+.roadmap-outcome strong {
+    color: #7dd3fc;
+}
+
+.roadmap-footer {
+    margin-top: 25px;
+    padding: 22px;
+    border-radius: 14px;
+    background: rgba(56,189,248,0.08);
+}
+
+.roadmap-footer p {
+    line-height: 1.7;
+    margin-top: 10px;
+}
+
+@media (max-width: 900px) {
+    .roadmap-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 500px) {
+    .roadmap-card {
+        padding: 16px;
+    }
+
+    .roadmap-meta {
+        flex-direction: column;
+    }
+}
+
+/* =====================================
+   CYBERGUARD AI - LOGIN PAGE
+===================================== */
+
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background:
+        radial-gradient(circle at top, #17345a 0%, #080f1e 55%);
+}
+
+.login-card {
+    width: 100%;
+    max-width: 430px;
+    padding: 38px 32px;
+    background: #142239;
+    border: 1px solid #263650;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    text-align: center;
+}
+
+.login-logo {
+    font-size: 52px;
+    margin-bottom: 12px;
+}
+
+.login-card h1 {
+    color: #e2e8f0;
+    font-size: 29px;
+    margin-bottom: 8px;
+}
+
+.login-card h1 span {
+    color: #38bdf8;
+}
+
+.login-subtitle {
+    color: #94a3b8;
+    margin-bottom: 28px;
+    font-size: 14px;
+}
+
+.login-card label {
+    display: block;
+    color: #e2e8f0;
+    text-align: left;
+    margin: 16px 0 7px;
+    font-weight: 600;
+}
+
+.login-card input {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #263650;
+    border-radius: 9px;
+    background: #0b1425;
+    color: #e2e8f0;
+    font-size: 15px;
+    outline: none;
+}
+
+.login-card input:focus {
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12);
+}
+
+.login-card button {
+    width: 100%;
+    margin-top: 22px;
+    padding: 13px;
+    border: none;
+    border-radius: 9px;
+    background: #0284c7;
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.login-card button:hover {
+    background: #0369a1;
+}
+
+.login-card button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.login-card .back-button {
+    margin-top: 10px;
+    background: #263650;
+}
+
+.login-card .back-button:hover {
+    background: #334b6c;
+}
+
+.login-message {
+    padding: 11px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    background: #0b1425;
+    color: #38bdf8;
+    font-size: 13px;
+}
+
+.test-otp-box {
+    margin-top: 18px;
+    padding: 15px;
+    border: 1px dashed #38bdf8;
+    border-radius: 10px;
+    background: #0b1425;
+    color: #e2e8f0;
+}
+
+.test-otp-box strong {
+    display: block;
+    color: #38bdf8;
+    font-size: 28px;
+    letter-spacing: 7px;
+    margin: 8px 0;
+}
+
+.test-otp-box small {
+    color: #94a3b8;
+}
+
+.login-footer {
+    margin-top: 28px;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+@media (max-width: 480px) {
+    .login-card {
+        padding: 28px 20px;
+    }
+
+    .login-card h1 {
+        font-size: 25px;
+    }
+}
+
+/* =========================================
+   CYBERGUARD AI - CHATGPT STYLE CHAT DESIGN
+========================================= */
+
+/* Chat container */
+#chat-box {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 22px;
+    min-height: 400px;
+    max-height: 550px;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+    background: #0b1220;
+    border: 1px solid rgba(148, 163, 184, 0.12);
+    border-radius: 16px;
+}
+
+/* Chat scrollbar */
+#chat-box::-webkit-scrollbar {
+    width: 7px;
+}
+
+#chat-box::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 10px;
+}
+
+/* Common message styling */
+#chat-box .message,
+#chat-box .user-message,
+#chat-box .bot-message,
+#chat-box .ai-message {
+    max-width: 85%;
+    padding: 15px 18px;
+    border-radius: 16px;
+    line-height: 1.75;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+    animation: chatAppear 0.25s ease;
+}
+
+/* User message */
+#chat-box .user-message,
+#chat-box .user {
+    align-self: flex-end;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: #ffffff;
+    border-bottom-right-radius: 5px;
+    box-shadow: 0 5px 18px rgba(37, 99, 235, 0.18);
+}
+
+/* AI message */
+#chat-box .bot-message,
+#chat-box .ai-message,
+#chat-box .assistant {
+    align-self: flex-start;
+    background: #172235;
+    color: #e2e8f0;
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    border-bottom-left-radius: 5px;
+}
+
+/* AI answer headings */
+#chat-box h1,
+#chat-box h2,
+#chat-box h3,
+#chat-box h4 {
+    color: #60a5fa;
+    margin: 16px 0 9px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+/* First heading spacing */
+#chat-box h1:first-child,
+#chat-box h2:first-child,
+#chat-box h3:first-child,
+#chat-box h4:first-child {
+    margin-top: 0;
+}
+
+/* Bold text */
+#chat-box strong {
+    color: #ffffff;
+    font-weight: 700;
+}
+
+/* Lists */
+#chat-box ul,
+#chat-box ol {
+    padding-left: 24px;
+    margin: 10px 0;
+}
+
+#chat-box li {
+    margin-bottom: 8px;
+    padding-left: 4px;
+}
+
+/* Paragraphs */
+#chat-box p {
+    margin: 8px 0;
+}
+
+/* Code blocks */
+#chat-box pre {
+    background: #080f1c;
+    color: #93c5fd;
+    padding: 15px;
+    border-radius: 10px;
+    overflow-x: auto;
+    margin: 12px 0;
+    border: 1px solid #334155;
+}
+
+#chat-box code {
+    font-family: Consolas, monospace;
+    background: rgba(59, 130, 246, 0.12);
+    color: #93c5fd;
+    padding: 2px 5px;
+    border-radius: 5px;
+}
+
+#chat-box pre code {
+    background: transparent;
+    padding: 0;
+}
+
+/* Blockquotes */
+#chat-box blockquote {
+    border-left: 3px solid #3b82f6;
+    padding: 9px 14px;
+    margin: 12px 0;
+    background: rgba(59, 130, 246, 0.08);
+    border-radius: 5px;
+    color: #cbd5e1;
+}
+
+/* Chat input */
+#user-input {
+    background: #111c2e;
+    color: #ffffff;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 14px 16px;
+    transition: 0.25s ease;
+}
+
+#user-input:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+/* Chat animation */
+@keyframes chatAppear {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile chat design */
+@media (max-width: 768px) {
+    #chat-box {
+        padding: 14px;
+        min-height: 350px;
+        max-height: 500px;
+        gap: 14px;
+    }
+
+    #chat-box .message,
+    #chat-box .user-message,
+    #chat-box .bot-message,
+    #chat-box .ai-message {
+        max-width: 95%;
+        padding: 12px 14px;
+        font-size: 13px;
+    }
+}
+
+/* =========================================
+   CYBERGUARD AI - MOBILE UI IMPROVEMENTS
+   ========================================= */
+
+/* Prevent unwanted horizontal scrolling */
+html {
+    width: 100%;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    width: 100%;
+    min-width: 320px;
+    overflow-x: hidden;
+}
+
+.app,
+.main-content,
+.section,
+.panel {
+    min-width: 0;
+    max-width: 100%;
+}
+
+img,
+video,
+iframe {
+    max-width: 100%;
+}
+
+/* Tablet */
+@media (max-width: 800px) {
+
+    .app {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+    }
+
+    /* Compact mobile navigation */
+    .sidebar {
+        width: 100%;
+        padding: 15px;
+        flex-shrink: 0;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .sidebar h2 {
+        font-size: 21px;
+        margin-bottom: 14px;
+    }
+
+    .menu-title {
+        margin-bottom: 10px;
+    }
+
+    .sidebar nav {
+        display: flex;
+        flex-direction: row;
+        gap: 8px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding: 3px 2px 10px;
+        scrollbar-width: thin;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .nav-btn {
+        flex: 0 0 auto;
+        white-space: nowrap;
+        padding: 11px 14px;
+        font-size: 13px;
+    }
+
+    .sidebar-bottom {
+        margin-top: 8px;
+        line-height: 1.7;
+    }
+
+    .main-content {
+        width: 100%;
+        padding: 20px;
+    }
+
+    .topbar {
+        flex-direction: row;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 22px;
+    }
+
+    .topbar h1 {
+        font-size: 23px;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .learning-grid,
+    .learning-dashboard {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .roadmap-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .panel {
+        padding: 20px;
+    }
+
+    .welcome {
+        padding: 25px;
+    }
+}
+
+/* Mobile phones */
+@media (max-width: 600px) {
+
+    body {
+        font-size: 14px;
+    }
+
+    .sidebar {
+        padding: 13px 12px;
+    }
+
+    .sidebar h2 {
+        font-size: 19px;
+        margin-bottom: 12px;
+    }
+
+    .menu-title {
+        font-size: 10px;
+        letter-spacing: 1.5px;
+    }
+
+    .nav-btn {
+        padding: 10px 13px;
+        font-size: 12px;
+        border-radius: 7px;
+    }
+
+    .main-content {
+        padding: 15px 12px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+        margin-bottom: 18px;
+    }
+
+    .topbar h1 {
+        font-size: 21px;
+    }
+
+    .topbar p {
+        font-size: 12px;
+    }
+
+    .status {
+        padding: 7px 12px;
+        font-size: 11px;
+    }
+
+    .welcome {
+        padding: 20px 17px;
+        border-radius: 12px;
+    }
+
+    .welcome h2 {
+        font-size: 20px;
+    }
+
+    .welcome p {
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 15px 12px;
+    }
+
+    .stat-card h3 {
+        font-size: 23px;
+    }
+
+    .stat-card p {
+        font-size: 12px;
+    }
+
+    .stat-card strong {
+        font-size: 17px;
+    }
+
+    .panel {
+        padding: 16px 13px;
+        border-radius: 11px;
+    }
+
+    .panel h2 {
+        font-size: 18px;
+    }
+
+    .panel > p {
+        font-size: 14px;
+    }
+
+    .learning-grid,
+    .learning-dashboard {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .learning-filters {
+        grid-template-columns: 1fr;
+    }
+
+    .learning-filters button {
+        grid-column: auto;
+    }
+
+    .roadmap-card {
+        padding: 15px;
+    }
+
+    .roadmap-card h3 {
+        font-size: 18px;
+    }
+
+    /* Chat layout */
+    #chat-box {
+        min-height: 320px;
+        max-height: 55vh;
+        padding: 12px;
+        gap: 12px;
+        border-radius: 12px;
+    }
+
+    #chat-box .message,
+    #chat-box .user-message,
+    #chat-box .bot-message,
+    #chat-box .ai-message {
+        max-width: 96%;
+        padding: 11px 12px;
+        font-size: 13px;
+        line-height: 1.65;
+    }
+
+    .chat-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .chat-header button {
+        width: 100%;
+    }
+
+    .input-area {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .input-area button {
+        width: 100%;
+        min-height: 44px;
+    }
+
+    #user-input {
+        font-size: 16px;
+    }
+
+    /* Forms and buttons */
+    input,
+    textarea,
+    select {
+        font-size: 16px;
+        padding: 12px;
+    }
+
+    button {
+        min-height: 42px;
+    }
+
+    .password-input-group,
+    .generated-password-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .password-input-group button,
+    .generated-password-row button {
+        width: 100%;
+    }
+
+    .learning-resource-actions {
+        flex-direction: column;
+    }
+
+    .learning-resource-actions button {
+        width: 100%;
+    }
+
+    .developer-credit {
+        display: block;
+        margin: 8px 0 0;
+        white-space: normal;
+    }
+
+    #saved-resources .learning-resource {
+        padding: 13px;
+    }
+
+    /* Login page */
+    .login-page {
+        padding: 15px;
+    }
+
+    .login-card {
+        padding: 26px 18px;
+        border-radius: 15px;
+    }
+
+    .login-card h1 {
+        font-size: 24px;
+    }
+}
+
+/* Very small phones */
+@media (max-width: 360px) {
+
+    .main-content {
+        padding: 12px 9px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar h1 {
+        font-size: 19px;
+    }
+
+    .nav-btn {
+        padding: 9px 11px;
+        font-size: 11px;
+    }
+
+    .welcome h2 {
+        font-size: 18px;
+    }
+}
+
+/* Touch devices: remove hover movement */
+@media (hover: none) {
+
+    .stat-card:hover,
+    .learning-grid .lesson:hover,
+    .roadmap-card:hover,
+    #learning .learning-resource:hover {
+        transform: none;
+    }
+}
+
+/* =====================================
+   CHAT FILE ATTACHMENT STYLING
+===================================== */
+
+.input-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.attach-btn {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    border: 1px solid var(--border-color, #444);
+    border-radius: 50%;
+    background: var(--card-bg, #202b3c);
+    color: var(--text-color, #fff);
+    font-size: 27px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.attach-btn:hover {
+    background: #334155;
+}
+
+.attachment-preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 8px 0;
+}
+
+.attachment-card {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    max-width: 230px;
+    padding: 9px;
+    border: 1px solid #475569;
+    border-radius: 12px;
+    background: #1e293b;
+    color: #fff;
+}
+
+.attachment-thumbnail {
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: 7px;
+}
+
+.attachment-file-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #334155;
+    border-radius: 7px;
+    font-size: 25px;
+}
+
+.attachment-details {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 4px;
+}
+
+.attachment-details span {
+    max-width: 125px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 12px;
+}
+
+.attachment-details small {
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+.remove-attachment {
+    border: none;
+    background: transparent;
+    color: #f87171;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 4px;
+}
