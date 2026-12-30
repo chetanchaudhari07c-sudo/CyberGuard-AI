@@ -1975,3 +1975,283 @@ iframe {
     font-size: 16px;
     padding: 4px;
 }
+/* =====================================
+   CYBERGUARD AI - DASHBOARD URL HISTORY FIX
+===================================== */
+
+#dashboard [id*="history"] {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)) !important;
+    gap: 16px !important;
+    align-items: start !important;
+}
+
+#dashboard [id*="history"] > div,
+#dashboard [id*="history"] .history-item,
+#dashboard [id*="history"] .scan-history-item {
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 18px !important;
+    margin: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    gap: 10px !important;
+    border-radius: 12px !important;
+    box-sizing: border-box !important;
+}
+
+#dashboard [id*="history"] > div p,
+#dashboard [id*="history"] > div h3,
+#dashboard [id*="history"] > div h4 {
+    margin: 4px 0 !important;
+    line-height: 1.5 !important;
+}
+
+#dashboard [id*="history"] > div button {
+    width: fit-content !important;
+    margin-top: 8px !important;
+}
+
+@media (max-width: 600px) {
+    #dashboard [id*="history"] {
+        grid-template-columns: 1fr !important;
+    }
+}
+/* =====================================
+   CYBER ATTACK SIMULATION LAB
+===================================== */
+
+#attack-simulation {
+    padding: 10px 0;
+}
+
+.simulation-container {
+    width: 100%;
+}
+
+.simulation-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.simulation-header h2 {
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.simulation-header p,
+.simulation-footer p {
+    color: var(--text-secondary, #aab4c5);
+}
+
+.simulation-level,
+.simulation-stat,
+.simulation-mission,
+.simulation-challenge,
+.simulation-footer {
+    background: var(--card-bg, rgba(255,255,255,0.04));
+    border: 1px solid var(--border-color, rgba(255,255,255,0.1));
+    border-radius: 14px;
+    padding: 20px;
+}
+
+.simulation-level span {
+    display: block;
+    font-size: 11px;
+    color: var(--text-secondary, #aab4c5);
+    margin-bottom: 8px;
+}
+
+.simulation-level strong {
+    color: var(--primary-color, #38bdf8);
+}
+
+.simulation-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.simulation-stat span {
+    display: block;
+    color: var(--text-secondary, #aab4c5);
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.simulation-stat strong {
+    font-size: 27px;
+    color: var(--primary-color, #38bdf8);
+}
+
+.simulation-heading {
+    margin-bottom: 16px;
+}
+
+.simulation-missions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.simulation-mission {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    transition: 0.2s ease;
+}
+
+.simulation-mission:hover {
+    transform: translateY(-4px);
+    border-color: var(--primary-color, #38bdf8);
+}
+
+.mission-icon {
+    font-size: 32px;
+}
+
+.simulation-mission h3 {
+    font-size: 17px;
+    margin: 0;
+}
+
+.simulation-mission p {
+    color: var(--text-secondary, #aab4c5);
+    font-size: 13px;
+    line-height: 1.6;
+    flex: 1;
+}
+
+.mission-difficulty {
+    font-size: 12px;
+    color: #38bdf8;
+    background: rgba(56,189,248,0.1);
+    padding: 6px 10px;
+    border-radius: 20px;
+}
+
+.simulation-mission button,
+#simulation-next {
+    border: none;
+    background: var(--primary-color, #0ea5e9);
+    color: white;
+    padding: 11px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.simulation-challenge {
+    margin-top: 25px;
+}
+
+.simulation-challenge-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.simulation-challenge-top span {
+    color: #38bdf8;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.simulation-challenge-top button {
+    background: transparent;
+    color: inherit;
+    border: 1px solid var(--border-color, #334155);
+    padding: 7px 12px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+#simulation-question {
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+#simulation-options {
+    display: grid;
+    gap: 12px;
+}
+
+.simulation-option {
+    width: 100%;
+    text-align: left;
+    padding: 15px;
+    border: 1px solid var(--border-color, rgba(255,255,255,0.15));
+    background: rgba(255,255,255,0.03);
+    color: inherit;
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+.simulation-option:hover:not(:disabled) {
+    border-color: #38bdf8;
+    background: rgba(56,189,248,0.08);
+}
+
+.simulation-option:disabled {
+    cursor: default;
+    opacity: 0.85;
+}
+
+.simulation-option.correct-option {
+    border-color: #22c55e;
+    background: rgba(34,197,94,0.12);
+}
+
+.simulation-option.wrong-option {
+    border-color: #ef4444;
+    background: rgba(239,68,68,0.12);
+}
+
+#simulation-feedback {
+    margin: 18px 0;
+    line-height: 1.7;
+}
+
+.simulation-correct {
+    color: #22c55e;
+    font-weight: bold;
+}
+
+.simulation-wrong {
+    color: #ef4444;
+    font-weight: bold;
+}
+
+.simulation-footer {
+    margin-top: 25px;
+}
+
+.simulation-footer h3 {
+    margin-bottom: 10px;
+}
+
+@media(max-width: 900px) {
+    .simulation-missions {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media(max-width: 600px) {
+    .simulation-stats,
+    .simulation-missions {
+        grid-template-columns: 1fr;
+    }
+
+    .simulation-header h2 {
+        font-size: 21px;
+    }
+}

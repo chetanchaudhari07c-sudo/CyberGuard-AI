@@ -2105,3 +2105,2065 @@ window.renderLearningDashboard = renderLearningDashboard;
 // END OF CYBERGUARD AI SCRIPT
 // VERSION 3.6.1
 // =====================================
+// =============================================
+// CYBERGUARD AI - THREAT INTELLIGENCE CENTER
+// =============================================
+
+(function () {
+    "use strict";
+
+    const style = document.createElement("style");
+
+    style.textContent = `
+        #threat-intelligence {
+            display: none;
+            padding: 24px;
+        }
+
+        #threat-intelligence.active {
+            display: block;
+        }
+
+        .threat-intro {
+            margin-bottom: 22px;
+        }
+
+        .threat-intro p {
+            color: var(--text-secondary, #888);
+        }
+
+        .threat-panel {
+            background: var(--card-bg, #ffffff);
+            border: 1px solid var(--border-color, #ddd);
+            border-radius: 14px;
+            padding: 22px;
+            margin-bottom: 20px;
+        }
+
+        .threat-input-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .threat-input-row input {
+            flex: 1;
+            min-width: 200px;
+            padding: 13px;
+            border-radius: 9px;
+            border: 1px solid var(--border-color, #ccc);
+            background: var(--input-bg, transparent);
+            color: inherit;
+        }
+
+        .threat-action-btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 9px;
+            background: #2563eb;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .threat-action-btn:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+        .threat-result {
+            display: none;
+            margin-top: 22px;
+        }
+
+        .threat-score {
+            font-size: 42px;
+            font-weight: 800;
+            margin: 10px 0;
+        }
+
+        .threat-risk {
+            display: inline-block;
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-weight: 700;
+        }
+
+        .threat-low {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .threat-medium {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .threat-high {
+            background: #ffedd5;
+            color: #9a3412;
+        }
+
+        .threat-critical {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .threat-findings {
+            margin-top: 15px;
+            line-height: 1.9;
+        }
+
+        .threat-history-item {
+            padding: 14px;
+            border-bottom: 1px solid var(--border-color, #ddd);
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .threat-history-item:last-child {
+            border-bottom: none;
+        }
+
+        .threat-delete-btn {
+            background: transparent;
+            color: #dc2626;
+            border: 1px solid #dc2626;
+            padding: 6px 10px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .threat-note {
+            font-size: 13px;
+            opacity: .75;
+            margin-top: 15px;
+            line-height: 1.6;
+        }
+
+        .threat-error {
+            color: #dc2626;
+            margin-top: 12px;
+        }
+
+        @media(max-width:600px) {
+            #threat-intelligence {
+                padding: 14px;
+            }
+
+            .threat-panel {
+                padding: 15px;
+            }
+
+            .threat-input-row {
+                flex-direction: column;
+            }
+
+            .threat-input-row input,
+            .threat-action-btn {
+                width: 100%;
+            }
+        }
+    `;
+
+    document.head.appendChild(style);
+
+    // Add navigation button.
+    const navigation = document.querySelector(".sidebar nav");
+
+    if (!navigation) return;
+
+    if (document.getElementById("threat-nav-btn")) return;
+
+    const navButton = document.createElement("button");
+
+    navButton.id = "threat-nav-btn";
+    navButton.className = "nav-btn";
+    navButton.textContent = "🛡️ Threat Intelligence";
+
+    navButton.addEventListener("click", function () {
+        if (typeof window.showSection === "function") {
+            window.showSection("threat-intelligence", navButton);
+        }
+
+        const title = document.getElementById("page-title");
+
+        if (title) {
+            title.textContent = "Threat Intelligence Center";
+        }
+
+        loadThreatHistory();
+    });
+
+    const learningButton = Array.from(
+        navigation.querySelectorAll(".nav-btn")
+    ).find(button =>
+        button.textContent.includes("Learning Center")
+    );
+
+    if (learningButton) {
+        navigation.insertBefore(navButton, learningButton);
+    } else {
+        navigation.appendChild(navButton);
+    }
+
+    // Create section.
+    const main = document.querySelector(".main-content");
+
+    if (!main) return;
+
+    const section = document.createElement("section");
+
+    section.id = "threat-intelligence";
+    section.className = "section";
+
+    section.innerHTML = `
+        <div class="threat-intro">
+            <h2>🛡️ Threat Intelligence Center</h2>
+            <p>
+                Analyze suspicious IP addresses and domain names
+                using local security heuristics.
+            </p>
+        </div>
+
+        <div class="threat-panel">
+            <h3>🔍 Analyze Threat Indicator</h3>
+
+            <p>
+                Enter an IP address or domain name.
+            </p>
+
+            <div class="threat-input-row">
+                <input
+                    id="threat-indicator-input"
+                    type="text"
+                    maxlength="253"
+                    placeholder="Example: 8.8.8.8 or example.com"
+                    autocomplete="off"
+                >
+
+                <button
+                    id="threat-analyze-btn"
+                    class="threat-action-btn"
+                    type="button"
+                >
+                    Analyze Threat
+                </button>
+            </div>
+
+            <div id="threat-error" class="threat-error"></div>
+
+            <div id="threat-result" class="threat-result">
+                <hr>
+
+                <h3>Analysis Result</h3>
+
+                <p id="threat-indicator-result"></p>
+
+                <div
+                    id="threat-score"
+                    class="threat-score"
+                ></div>
+
+                <span
+                    id="threat-risk"
+                    class="threat-risk"
+                ></span>
+
+                <h4>Findings</h4>
+
+                <div
+                    id="threat-findings"
+                    class="threat-findings"
+                ></div>
+
+                <h4>Threat Explanation</h4>
+
+                <p id="threat-explanation"></p>
+
+                <p
+                    id="threat-analysis-type"
+                    class="threat-note"
+                ></p>
+            </div>
+
+            <p class="threat-note">
+                Note: This version uses local heuristic analysis.
+                It does not query live VirusTotal or AbuseIPDB
+                reputation databases. A low score does not guarantee safety.
+            </p>
+        </div>
+
+        <div class="threat-panel">
+            <h3>📜 Analysis History</h3>
+
+            <div id="threat-history-list">
+                Loading history...
+            </div>
+        </div>
+    `;
+
+    main.appendChild(section);
+
+    // Safe text rendering.
+    function setText(id, value) {
+        const element = document.getElementById(id);
+
+        if (element) {
+            element.textContent = value ?? "";
+        }
+    }
+
+    function getRiskClass(level) {
+        return {
+            Low: "threat-low",
+            Medium: "threat-medium",
+            High: "threat-high",
+            Critical: "threat-critical"
+        }[level] || "threat-medium";
+    }
+
+    // Analyze indicator.
+    async function analyzeThreat() {
+        const input = document.getElementById(
+            "threat-indicator-input"
+        );
+
+        const button = document.getElementById(
+            "threat-analyze-btn"
+        );
+
+        const errorBox = document.getElementById(
+            "threat-error"
+        );
+
+        const resultBox = document.getElementById(
+            "threat-result"
+        );
+
+        const indicator = input.value.trim();
+
+        errorBox.textContent = "";
+        resultBox.style.display = "none";
+
+        if (!indicator) {
+            errorBox.textContent =
+                "Please enter an IP address or domain name.";
+            return;
+        }
+
+        button.disabled = true;
+        button.textContent = "Analyzing...";
+
+        try {
+            const response = await fetch(
+                "/threat-intelligence/analyze",
+                {
+                    method: "POST",
+                    credentials: "same-origin",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        indicator: indicator
+                    })
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    data.detail || "Threat analysis failed."
+                );
+            }
+
+            setText(
+                "threat-indicator-result",
+                data.indicator + " (" + data.indicator_type + ")"
+            );
+
+            setText(
+                "threat-score",
+                data.risk_score + " / 100"
+            );
+
+            const riskElement = document.getElementById(
+                "threat-risk"
+            );
+
+            riskElement.textContent = data.risk_level;
+            riskElement.className =
+                "threat-risk " + getRiskClass(data.risk_level);
+
+            const findingsBox = document.getElementById(
+                "threat-findings"
+            );
+
+            findingsBox.replaceChildren();
+
+            data.findings.forEach(function (finding) {
+                const paragraph = document.createElement("p");
+                paragraph.textContent = "➤ " + finding;
+                findingsBox.appendChild(paragraph);
+            });
+
+            setText(
+                "threat-explanation",
+                data.explanation
+            );
+
+            setText(
+                "threat-analysis-type",
+                "Analysis type: " + data.analysis_type +
+                " | Live reputation checked: No"
+            );
+
+            resultBox.style.display = "block";
+
+            await loadThreatHistory();
+
+        } catch (error) {
+            errorBox.textContent =
+                error.message || "Unable to analyze indicator.";
+
+        } finally {
+            button.disabled = false;
+            button.textContent = "Analyze Threat";
+        }
+    }
+
+    // Load user's analysis history.
+    async function loadThreatHistory() {
+        const historyBox = document.getElementById(
+            "threat-history-list"
+        );
+
+        if (!historyBox) return;
+
+        historyBox.textContent = "Loading history...";
+
+        try {
+            const response = await fetch(
+                "/threat-intelligence/history",
+                {
+                    credentials: "same-origin"
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    data.detail || "Unable to load history."
+                );
+            }
+
+            historyBox.replaceChildren();
+
+            if (!data.history || data.history.length === 0) {
+                historyBox.textContent =
+                    "No threat analysis history yet.";
+                return;
+            }
+
+            data.history.forEach(function (item) {
+                const row = document.createElement("div");
+                row.className = "threat-history-item";
+
+                const details = document.createElement("div");
+
+                const name = document.createElement("strong");
+                name.textContent = item.indicator;
+
+                const info = document.createElement("p");
+                info.textContent =
+                    item.indicator_type +
+                    " | Score: " + item.risk_score +
+                    " | " + item.risk_level;
+
+                const date = document.createElement("small");
+                date.textContent = item.created_at;
+
+                details.append(name, info, date);
+
+                const deleteButton = document.createElement("button");
+                deleteButton.className = "threat-delete-btn";
+                deleteButton.textContent = "Delete";
+
+                deleteButton.addEventListener("click", function () {
+                    deleteThreatRecord(item.id);
+                });
+
+                row.append(details, deleteButton);
+                historyBox.appendChild(row);
+            });
+
+        } catch (error) {
+            historyBox.textContent =
+                error.message || "Unable to load history.";
+        }
+    }
+
+    // Delete a history record.
+    async function deleteThreatRecord(recordId) {
+        if (!confirm("Delete this analysis record?")) return;
+
+        try {
+            const response = await fetch(
+                "/threat-intelligence/history/" + recordId,
+                {
+                    method: "DELETE",
+                    credentials: "same-origin"
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    data.detail || "Delete failed."
+                );
+            }
+
+            await loadThreatHistory();
+
+        } catch (error) {
+            alert(error.message || "Unable to delete record.");
+        }
+    }
+
+    document.getElementById(
+        "threat-analyze-btn"
+    ).addEventListener("click", analyzeThreat);
+
+    document.getElementById(
+        "threat-indicator-input"
+    ).addEventListener("keydown", function (event) {
+        if (event.key === "Enter") {
+            analyzeThreat();
+        }
+    });
+
+    // Initial history load.
+    loadThreatHistory();
+
+})();
+
+/* ==========================================
+   CYBERGUARD AI - THREAT INTELLIGENCE UI FIX
+   Modern Dark Cybersecurity Theme
+========================================== */
+
+(function () {
+    if (document.getElementById("ti-modern-theme")) return;
+
+    const style = document.createElement("style");
+    style.id = "ti-modern-theme";
+
+    style.textContent = `
+        #threat-intelligence {
+            color: #eaf2ff !important;
+            padding: 10px 4px 35px !important;
+        }
+
+        #threat-intelligence * {
+            box-sizing: border-box;
+        }
+
+        #threat-intelligence h1,
+        #threat-intelligence h2,
+        #threat-intelligence h3,
+        #threat-intelligence h4 {
+            color: #f1f6ff !important;
+            font-weight: 700 !important;
+            letter-spacing: .2px;
+        }
+
+        #threat-intelligence p,
+        #threat-intelligence label,
+        #threat-intelligence small,
+        #threat-intelligence span {
+            color: #aebed5 !important;
+        }
+
+        /* Main cards */
+        #threat-intelligence .ti-card,
+        #threat-intelligence .threat-card,
+        #threat-intelligence .analysis-card,
+        #threat-intelligence .history-card,
+        #threat-intelligence div[style*="background"] {
+            background: linear-gradient(
+                145deg,
+                #152943 0%,
+                #101e33 100%
+            ) !important;
+
+            color: #eaf2ff !important;
+            border: 1px solid #294363 !important;
+            border-radius: 18px !important;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, .20) !important;
+        }
+
+        /* Section spacing */
+        #threat-intelligence > div {
+            margin-bottom: 22px;
+        }
+
+        /* Input */
+        #threat-intelligence input {
+            width: 100%;
+            min-height: 52px;
+            background: #0b1729 !important;
+            color: #ffffff !important;
+            border: 1px solid #385474 !important;
+            border-radius: 11px !important;
+            padding: 14px 16px !important;
+            font-size: 15px !important;
+            outline: none !important;
+            transition: .2s ease;
+        }
+
+        #threat-intelligence input::placeholder {
+            color: #8194ad !important;
+        }
+
+        #threat-intelligence input:focus {
+            border-color: #28a9ff !important;
+            box-shadow: 0 0 0 3px rgba(40, 169, 255, .15) !important;
+        }
+
+        /* Buttons */
+        #threat-intelligence button {
+            border: none !important;
+            border-radius: 11px !important;
+            padding: 13px 22px !important;
+            font-weight: 700 !important;
+            color: #ffffff !important;
+            background: linear-gradient(
+                135deg,
+                #0788e8,
+                #315cf5
+            ) !important;
+            cursor: pointer;
+            transition: .2s ease;
+        }
+
+        #threat-intelligence button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(25, 126, 255, .3);
+        }
+
+        /* History text */
+        #threat-intelligence .ti-history-item,
+        #threat-intelligence .history-item {
+            background: #0d1b2e !important;
+            border: 1px solid #294363 !important;
+            border-radius: 12px !important;
+            padding: 15px !important;
+            margin: 10px 0 !important;
+        }
+
+        /* Result area */
+        #threat-intelligence .ti-result,
+        #threat-intelligence .threat-result {
+            background: #0d1b2e !important;
+            border: 1px solid #315477 !important;
+            border-radius: 14px !important;
+            padding: 20px !important;
+            margin-top: 18px !important;
+        }
+
+        /* Mobile responsive */
+        @media (max-width: 768px) {
+            #threat-intelligence {
+                padding: 5px !important;
+            }
+
+            #threat-intelligence input {
+                min-height: 48px;
+            }
+
+            #threat-intelligence button {
+                width: 100%;
+                margin-top: 10px;
+            }
+        }
+    `;
+
+    document.head.appendChild(style);
+})();
+
+/* THREAT INTELLIGENCE - FINAL DARK CARD FIX */
+(function () {
+    if (document.getElementById("ti-dark-card-fix")) return;
+
+    const css = document.createElement("style");
+    css.id = "ti-dark-card-fix";
+
+    css.textContent = `
+        #threat-intelligence div {
+            background-color: #14243a !important;
+            color: #eaf2ff !important;
+        }
+
+        #threat-intelligence h1,
+        #threat-intelligence h2,
+        #threat-intelligence h3,
+        #threat-intelligence h4,
+        #threat-intelligence strong,
+        #threat-intelligence label {
+            color: #f4f8ff !important;
+        }
+
+        #threat-intelligence p,
+        #threat-intelligence span,
+        #threat-intelligence small {
+            color: #b9c9df !important;
+        }
+
+        #threat-intelligence input {
+            background: #091629 !important;
+            color: #ffffff !important;
+            border: 1px solid #3b5b80 !important;
+        }
+
+        #threat-intelligence button {
+            background: linear-gradient(
+                135deg, #0788e8, #315cf5
+            ) !important;
+            color: white !important;
+        }
+    `;
+
+    document.head.appendChild(css);
+})();
+
+/* ==========================================
+   CYBERGUARD AI - SCAM MESSAGE DETECTOR UI
+========================================== */
+
+(function () {
+    if (document.getElementById("scam-detector-section")) return;
+
+    const style = document.createElement("style");
+    style.textContent = `
+        #scam-detector-section {
+            color: #eaf2ff;
+            padding: 12px 4px 35px;
+        }
+
+        #scam-detector-section .scam-card {
+            background: linear-gradient(145deg,#152943,#101e33);
+            border: 1px solid #294363;
+            border-radius: 18px;
+            padding: 22px;
+            margin: 18px 0;
+            box-shadow: 0 8px 25px rgba(0,0,0,.18);
+        }
+
+        #scam-detector-section h2,
+        #scam-detector-section h3 {
+            color: #f1f6ff;
+        }
+
+        #scam-detector-section p,
+        #scam-detector-section label {
+            color: #b9c9df;
+        }
+
+        #scam-detector-section textarea {
+            width: 100%;
+            min-height: 170px;
+            resize: vertical;
+            padding: 16px;
+            border-radius: 12px;
+            background: #091629;
+            color: #fff;
+            border: 1px solid #385474;
+            font-size: 15px;
+            outline: none;
+        }
+
+        #scam-detector-section textarea:focus {
+            border-color: #28a9ff;
+            box-shadow: 0 0 0 3px rgba(40,169,255,.15);
+        }
+
+        #scam-detector-section .scam-btn {
+            background: linear-gradient(135deg,#0788e8,#315cf5);
+            color: white;
+            border: 0;
+            border-radius: 11px;
+            padding: 14px 24px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 14px;
+        }
+
+        #scam-detector-section .scam-btn:disabled {
+            opacity: .6;
+            cursor: wait;
+        }
+
+        #scam-detector-section .scam-result {
+            background: #0b192c;
+            border: 1px solid #315477;
+            border-radius: 14px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        #scam-detector-section .scam-score {
+            font-size: 38px;
+            font-weight: 800;
+            color: #38a8ff;
+        }
+
+        #scam-detector-section .scam-item {
+            padding: 12px;
+            background: #0b192c;
+            border: 1px solid #294363;
+            border-radius: 10px;
+            margin: 9px 0;
+            color: #dceaff;
+            overflow-wrap: anywhere;
+        }
+
+        #scam-detector-section .scam-muted {
+            color: #91a7c2;
+            font-size: 13px;
+        }
+
+        #scam-detector-section .scam-history {
+            padding: 14px;
+            border-radius: 12px;
+            background: #0b192c;
+            border: 1px solid #294363;
+            margin: 10px 0;
+            overflow-wrap: anywhere;
+        }
+
+        #scam-detector-section .scam-delete {
+            background: #7f2635;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        @media(max-width:650px) {
+            #scam-detector-section .scam-card {
+                padding: 15px;
+            }
+
+            #scam-detector-section .scam-btn {
+                width: 100%;
+            }
+        }
+    `;
+    document.head.appendChild(style);
+
+    const nav = document.querySelector(".sidebar nav");
+    const main = document.querySelector(".main-content");
+
+    if (!nav || !main) {
+        console.error("Scam Detector: Sidebar or main content not found.");
+        return;
+    }
+
+    const navButton = document.createElement("button");
+    navButton.type = "button";
+    navButton.className = "nav-btn";
+    navButton.id = "scam-detector-nav";
+    navButton.innerHTML = "🛡️ Scam Message Detector";
+
+    const learningButton = Array.from(nav.querySelectorAll("button"))
+        .find(button => button.textContent.toLowerCase().includes("learning"));
+
+    if (learningButton) {
+        nav.insertBefore(navButton, learningButton);
+    } else {
+        nav.appendChild(navButton);
+    }
+
+    const section = document.createElement("section");
+    section.id = "scam-detector-section";
+    section.className = "section";
+    section.style.display = "none";
+
+    section.innerHTML = `
+        <div class="scam-card">
+            <h2>🛡️ Scam Message Detector</h2>
+            <p>Analyze suspicious SMS, WhatsApp messages, emails and other text.</p>
+
+            <label for="scam-message-input">Paste your suspicious message</label>
+
+            <textarea id="scam-message-input"
+                maxlength="10000"
+                placeholder="Paste your message here..."></textarea>
+
+            <div class="scam-muted" id="scam-character-count">
+                0 / 10,000 characters
+            </div>
+
+            <button type="button" class="scam-btn" id="scam-analyze-btn">
+                🔍 Analyze Message
+            </button>
+
+            <div id="scam-status" aria-live="polite"></div>
+        </div>
+
+        <div id="scam-result-container"></div>
+
+        <div class="scam-card">
+            <h3>📋 Analysis History</h3>
+            <div id="scam-history-list">Loading history...</div>
+        </div>
+    `;
+
+    main.appendChild(section);
+
+    const input = section.querySelector("#scam-message-input");
+    const analyzeButton = section.querySelector("#scam-analyze-btn");
+    const status = section.querySelector("#scam-status");
+    const resultContainer = section.querySelector("#scam-result-container");
+    const historyList = section.querySelector("#scam-history-list");
+
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, char => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        })[char]);
+    }
+
+    function showSection() {
+        document.querySelectorAll(".main-content > .section").forEach(item => {
+            item.style.display = "none";
+            item.classList.remove("active");
+        });
+
+        section.style.display = "block";
+        section.classList.add("active");
+
+        document.querySelectorAll(".sidebar .nav-btn").forEach(button => {
+            button.classList.remove("active");
+        });
+
+        navButton.classList.add("active");
+
+        const title = document.querySelector("#page-title");
+        if (title) title.textContent = "Scam Message Detector";
+
+        loadHistory();
+    }
+
+    navButton.addEventListener("click", showSection);
+
+    input.addEventListener("input", () => {
+        section.querySelector("#scam-character-count").textContent =
+            input.value.length + " / 10,000 characters";
+    });
+
+    function riskColor(risk) {
+        if (risk === "Critical") return "#ff4757";
+        if (risk === "High") return "#ff7043";
+        if (risk === "Medium") return "#ffc857";
+        return "#28c76f";
+    }
+
+    function renderResult(data) {
+        const color = riskColor(data.risk_level);
+
+        resultContainer.innerHTML = `
+            <div class="scam-result">
+                <h3>Analysis Result</h3>
+
+                <div class="scam-score" style="color:${color}">
+                    ${Number(data.risk_score)}/100
+                </div>
+
+                <h3 style="color:${color}">
+                    ${escapeHTML(data.risk_level)} Risk
+                </h3>
+
+                <div class="scam-muted">
+                    Analysis: ${escapeHTML(data.analysis_type)}
+                </div>
+
+                <h3>🚩 Red Flags</h3>
+                ${(data.findings || []).map(item =>
+                    `<div class="scam-item">➤ ${escapeHTML(item)}</div>`
+                ).join("")}
+
+                <h3>🤖 AI Explanation</h3>
+                <div class="scam-item" style="white-space:pre-wrap">
+                    ${escapeHTML(data.ai_explanation)}
+                </div>
+
+                <h3>🔐 Safety Recommendations</h3>
+                ${(data.recommendations || []).map(item =>
+                    `<div class="scam-item">➤ ${escapeHTML(item)}</div>`
+                ).join("")}
+
+                <p class="scam-muted">
+                    This result is an assessment, not proof that a message
+                    is safe or fraudulent. No sender or link reputation
+                    was independently verified.
+                </p>
+            </div>
+        `;
+    }
+
+    async function analyzeMessage() {
+        const message = input.value.trim();
+
+        if (!message) {
+            status.textContent = "Please enter a message first.";
+            return;
+        }
+
+        analyzeButton.disabled = true;
+        analyzeButton.textContent = "Analyzing Message...";
+        status.textContent = "🔍 CyberGuard AI is analyzing your message...";
+        resultContainer.innerHTML = "";
+
+        try {
+            const response = await fetch("/scam-detector/analyze", {
+                method: "POST",
+                credentials: "same-origin",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ message })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.detail || "Analysis failed.");
+            }
+
+            renderResult(data);
+            status.textContent = "✓ Analysis completed successfully.";
+            await loadHistory();
+
+        } catch (error) {
+            status.textContent = "⚠️ " + error.message;
+        } finally {
+            analyzeButton.disabled = false;
+            analyzeButton.textContent = "🔍 Analyze Message";
+        }
+    }
+
+    async function loadHistory() {
+        try {
+            const response = await fetch("/scam-detector/history", {
+                credentials: "same-origin"
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.detail || "History loading failed.");
+            }
+
+            if (!data.history || data.history.length === 0) {
+                historyList.textContent = "No analysis history yet.";
+                return;
+            }
+
+            historyList.innerHTML = data.history.map(item => `
+                <div class="scam-history">
+                    <strong>${escapeHTML(item.risk_level)} Risk</strong>
+                    <span> — ${Number(item.risk_score)}/100</span>
+                    <p>${escapeHTML(item.message_preview)}</p>
+                    <div class="scam-muted">
+                        ${escapeHTML(item.created_at)}
+                    </div>
+                    <button type="button"
+                        class="scam-delete"
+                        data-id="${Number(item.id)}">
+                        Delete
+                    </button>
+                </div>
+            `).join("");
+
+        } catch (error) {
+            historyList.textContent = error.message;
+        }
+    }
+
+    historyList.addEventListener("click", async event => {
+        const button = event.target.closest(".scam-delete");
+        if (!button) return;
+
+        const id = Number(button.dataset.id);
+        if (!Number.isInteger(id) || id <= 0) return;
+
+        if (!confirm("Delete this analysis history record?")) return;
+
+        try {
+            const response = await fetch(
+                `/scam-detector/history/${id}`,
+                {
+                    method: "DELETE",
+                    credentials: "same-origin"
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.detail || "Delete failed.");
+            }
+
+            await loadHistory();
+
+        } catch (error) {
+            alert(error.message);
+        }
+    });
+
+    analyzeButton.addEventListener("click", analyzeMessage);
+
+    loadHistory();
+
+    console.log("CyberGuard AI Scam Message Detector initialized.");
+})();
+// ============================================================
+// CYBERGUARD AI - INCIDENT RESPONSE ASSISTANT FRONTEND
+// ============================================================
+
+(function () {
+    if (document.getElementById("incident-response-section")) return;
+
+    const nav = document.querySelector(".sidebar nav");
+    const main = document.querySelector(".main-content");
+
+    if (!nav || !main) {
+        console.error("Incident Response: Sidebar or main content not found.");
+        return;
+    }
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "nav-item";
+    button.id = "incident-response-nav";
+    button.innerHTML = '<span>🛡️</span> Incident Response Assistant';
+
+    nav.appendChild(button);
+
+    const section = document.createElement("section");
+    section.id = "incident-response-section";
+    section.className = "content-section";
+    section.style.display = "none";
+
+    section.innerHTML = `
+        <div class="section-header">
+            <h2>🛡️ Incident Response Assistant</h2>
+            <p>Get AI-powered guidance to respond to cybersecurity incidents.</p>
+        </div>
+
+        <div class="incident-response-card">
+            <h3>Describe Your Security Incident</h3>
+
+            <label for="incident-type">Incident Type</label>
+            <select id="incident-type">
+                <option value="Phishing Attack">Phishing Attack</option>
+                <option value="Hacked Account">Hacked Account</option>
+                <option value="Ransomware Attack">Ransomware Attack</option>
+                <option value="Data Breach">Data Breach</option>
+                <option value="Malware Infection">Malware Infection</option>
+                <option value="Suspicious Activity">Suspicious Activity</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label for="incident-description">What happened?</label>
+            <textarea
+                id="incident-description"
+                rows="6"
+                maxlength="10000"
+                placeholder="Describe the incident. Example: I clicked a suspicious email link and entered my account password..."
+            ></textarea>
+
+            <button id="incident-analyze-btn" type="button">
+                🛡️ Generate Response Plan
+            </button>
+
+            <div id="incident-loading" style="display:none;">
+                <p>🤖 CyberGuard AI is analyzing your incident...</p>
+                <p>Please wait while your response plan is generated.</p>
+            </div>
+
+            <div id="incident-error" style="display:none;"></div>
+
+            <div id="incident-result" style="display:none;">
+                <div class="incident-result-heading">
+                    <h3>Incident Response Plan</h3>
+                    <span id="incident-severity"></span>
+                </div>
+                <div id="incident-plan"></div>
+            </div>
+        </div>
+
+        <div class="incident-response-card">
+            <div class="incident-history-heading">
+                <h3>Incident History</h3>
+                <button id="incident-refresh-btn" type="button">↻ Refresh</button>
+            </div>
+            <div id="incident-history-list">
+                <p>Loading incident history...</p>
+            </div>
+        </div>
+
+        <p class="incident-disclaimer">
+            Important: AI-generated guidance is informational. For active security
+            incidents, contact your organization's security team or a qualified
+            incident response professional.
+        </p>
+    `;
+
+    main.appendChild(section);
+
+    const style = document.createElement("style");
+    style.id = "incident-response-styles";
+
+    style.textContent = `
+        #incident-response-section {
+            width: 100%;
+        }
+
+        .incident-response-card {
+            background: var(--card-bg, #171c2b);
+            border: 1px solid var(--border-color, #30384b);
+            border-radius: 14px;
+            padding: 22px;
+            margin: 20px 0;
+        }
+
+        .incident-response-card h3 {
+            margin-top: 0;
+            margin-bottom: 18px;
+        }
+
+        .incident-response-card label {
+            display: block;
+            margin: 16px 0 8px;
+            font-weight: 600;
+        }
+
+        .incident-response-card select,
+        .incident-response-card textarea {
+            width: 100%;
+            padding: 13px;
+            border-radius: 9px;
+            border: 1px solid var(--border-color, #394258);
+            background: var(--input-bg, #101522);
+            color: var(--text-color, #ffffff);
+            font: inherit;
+            box-sizing: border-box;
+        }
+
+        .incident-response-card textarea {
+            resize: vertical;
+            min-height: 130px;
+        }
+
+        #incident-analyze-btn,
+        #incident-refresh-btn,
+        .incident-delete-btn {
+            padding: 11px 17px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 15px;
+        }
+
+        #incident-analyze-btn {
+            background: var(--primary-color, #526dff);
+            color: white;
+        }
+
+        #incident-analyze-btn:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+        #incident-loading {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 9px;
+            background: rgba(82, 109, 255, .10);
+        }
+
+        #incident-error {
+            margin-top: 15px;
+            color: #ff7777;
+        }
+
+        .incident-result-heading,
+        .incident-history-heading,
+        .incident-history-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        #incident-severity {
+            padding: 7px 12px;
+            border-radius: 20px;
+            background: rgba(255, 170, 50, .15);
+            color: #ffbd63;
+            font-weight: 700;
+        }
+
+        #incident-plan {
+            margin-top: 15px;
+            padding: 18px;
+            border-radius: 10px;
+            background: rgba(100, 110, 140, .10);
+            line-height: 1.8;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .incident-history-row {
+            padding: 14px 0;
+            border-bottom: 1px solid var(--border-color, #30384b);
+        }
+
+        .incident-history-info {
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .incident-history-info small {
+            display: block;
+            opacity: .7;
+            margin-top: 5px;
+        }
+
+        .incident-history-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .incident-view-btn,
+        .incident-delete-btn {
+            padding: 8px 12px;
+            border-radius: 7px;
+            border: 1px solid var(--border-color, #394258);
+            background: transparent;
+            color: inherit;
+            cursor: pointer;
+        }
+
+        .incident-delete-btn {
+            color: #ff7777;
+        }
+
+        .incident-disclaimer {
+            font-size: 13px;
+            opacity: .75;
+            line-height: 1.6;
+        }
+    `;
+
+    document.head.appendChild(style);
+
+    function escapeIncidentHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, function (char) {
+            return {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            }[char];
+        });
+    }
+
+    function activateIncidentSection() {
+        document.querySelectorAll(".content-section").forEach(function (item) {
+            item.style.display = "none";
+        });
+
+        section.style.display = "block";
+
+        document.querySelectorAll(".nav-item").forEach(function (item) {
+            item.classList.remove("active");
+        });
+
+        button.classList.add("active");
+        loadIncidentHistory();
+    }
+
+    button.addEventListener("click", activateIncidentSection);
+
+    async function analyzeIncident() {
+        const type = document.getElementById("incident-type").value;
+        const description = document.getElementById("incident-description").value.trim();
+
+        const analyzeButton = document.getElementById("incident-analyze-btn");
+        const loading = document.getElementById("incident-loading");
+        const error = document.getElementById("incident-error");
+        const result = document.getElementById("incident-result");
+
+        error.style.display = "none";
+        result.style.display = "none";
+
+        if (!description) {
+            error.textContent = "Please describe your security incident first.";
+            error.style.display = "block";
+            return;
+        }
+
+        analyzeButton.disabled = true;
+        loading.style.display = "block";
+        analyzeButton.textContent = "Analyzing...";
+
+        try {
+            const response = await fetch("/incident-response/analyze", {
+                method: "POST",
+                credentials: "same-origin",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    incident_type: type,
+                    description: description
+                })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.detail || "Incident analysis failed.");
+            }
+
+            document.getElementById("incident-severity").textContent =
+                "Severity: " + data.severity;
+
+            document.getElementById("incident-plan").textContent =
+                data.response_plan || "No response plan was returned.";
+
+            result.style.display = "block";
+
+            await loadIncidentHistory();
+
+        } catch (err) {
+            error.textContent = err.message || "Something went wrong.";
+            error.style.display = "block";
+        } finally {
+            loading.style.display = "none";
+            analyzeButton.disabled = false;
+            analyzeButton.textContent = "🛡️ Generate Response Plan";
+        }
+    }
+
+    async function loadIncidentHistory() {
+        const container = document.getElementById("incident-history-list");
+
+        try {
+            const response = await fetch("/incident-response/history", {
+                credentials: "same-origin"
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.detail || "Could not load history.");
+            }
+
+            if (!data.history || data.history.length === 0) {
+                container.innerHTML = "<p>No incidents analyzed yet.</p>";
+                return;
+            }
+
+            container.innerHTML = data.history.map(function (item) {
+                return `
+                    <div class="incident-history-row">
+                        <div class="incident-history-info">
+                            <strong>${escapeIncidentHTML(item.incident_type)}</strong>
+                            <small>Severity: ${escapeIncidentHTML(item.severity)}</small>
+                            <small>${escapeIncidentHTML(item.created_at)}</small>
+                        </div>
+                        <div class="incident-history-actions">
+                            <button class="incident-view-btn"
+                                data-incident-id="${Number(item.id)}">View</button>
+                            <button class="incident-delete-btn"
+                                data-incident-id="${Number(item.id)}">Delete</button>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+
+        } catch (err) {
+            container.textContent = "Unable to load incident history: " + err.message;
+        }
+    }
+
+    async function viewIncident(id) {
+        try {
+            const response = await fetch(
+                "/incident-response/history/" + encodeURIComponent(id),
+                { credentials: "same-origin" }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.detail || "Could not open incident.");
+            }
+
+            const incident = data.incident;
+
+            document.getElementById("incident-type").value = incident.incident_type;
+            document.getElementById("incident-description").value = incident.description;
+
+            document.getElementById("incident-severity").textContent =
+                "Severity: " + incident.severity;
+
+            document.getElementById("incident-plan").textContent =
+                incident.response_plan;
+
+            document.getElementById("incident-result").style.display = "block";
+
+            document.getElementById("incident-result").scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+
+        } catch (err) {
+            alert(err.message);
+        }
+    }
+
+    async function deleteIncident(id) {
+        if (!confirm("Are you sure you want to delete this incident record?")) {
+            return;
+        }
+
+        try {
+            const response = await fetch(
+                "/incident-response/history/" + encodeURIComponent(id),
+                {
+                    method: "DELETE",
+                    credentials: "same-origin"
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.detail || "Delete failed.");
+            }
+
+            await loadIncidentHistory();
+
+        } catch (err) {
+            alert(err.message);
+        }
+    }
+
+    document.getElementById("incident-analyze-btn")
+        .addEventListener("click", analyzeIncident);
+
+    document.getElementById("incident-refresh-btn")
+        .addEventListener("click", loadIncidentHistory);
+
+    document.getElementById("incident-history-list")
+        .addEventListener("click", function (event) {
+            const viewButton = event.target.closest(".incident-view-btn");
+            const deleteButton = event.target.closest(".incident-delete-btn");
+
+            if (viewButton) {
+                viewIncident(viewButton.dataset.incidentId);
+            }
+
+            if (deleteButton) {
+                deleteIncident(deleteButton.dataset.incidentId);
+            }
+        });
+
+    console.log("CyberGuard AI Incident Response Assistant loaded.");
+
+})();
+
+// END OF INCIDENT RESPONSE ASSISTANT FRONTEND
+// ==================================================
+// CYBERGUARD AI - NAVIGATION FIX
+// ==================================================
+
+(function () {
+    const incidentSection = document.getElementById("incident-response-section");
+    const incidentButton = document.getElementById("incident-response-nav");
+
+    if (!incidentSection || !incidentButton) return;
+
+    // Connect Incident Response to existing navigation system
+    incidentSection.classList.remove("content-section");
+    incidentSection.classList.add("section");
+
+    // Correct section switching
+    incidentButton.addEventListener("click", function () {
+
+        document.querySelectorAll(".main-content > .section").forEach(function (section) {
+            section.style.display = "none";
+        });
+
+        document.querySelectorAll(".nav-item").forEach(function (button) {
+            button.classList.remove("active");
+        });
+
+        incidentSection.style.display = "block";
+        incidentButton.classList.add("active");
+
+        const pageTitle = document.getElementById("page-title");
+
+        if (pageTitle) {
+            pageTitle.textContent = "Incident Response Assistant";
+        }
+
+        const subtitle = document.querySelector(".main-content > .section-header");
+
+        loadIncidentHistoryFix();
+    });
+
+    async function loadIncidentHistoryFix() {
+        const history = document.getElementById("incident-history-list");
+
+        if (!history) return;
+
+        try {
+            const response = await fetch("/incident-response/history", {
+                credentials: "same-origin"
+            });
+
+            const data = await response.json();
+
+            if (response.ok && data.success) {
+                history.textContent = data.history.length
+                    ? "Incident history loaded successfully."
+                    : "No incidents analyzed yet.";
+            }
+        } catch (error) {
+            console.error("Incident history error:", error);
+        }
+    }
+
+    console.log("CyberGuard AI navigation fix loaded.");
+
+})();
+// CYBERGUARD AI - FINAL NAVIGATION CLASS FIX
+
+(function () {
+    const incidentButton = document.getElementById("incident-response-nav");
+    const incidentSection = document.getElementById("incident-response-section");
+
+    if (!incidentButton || !incidentSection) return;
+
+    // Match existing Scam Detector navigation
+    incidentButton.classList.remove("nav-item");
+    incidentButton.classList.add("nav-btn");
+
+    // Match existing content sections
+    incidentSection.classList.remove("content-section");
+    incidentSection.classList.add("section");
+
+    console.log("Incident Response navigation corrected.");
+})();
+// =============================================
+// CYBERGUARD AI - UNIFIED NAVIGATION SYSTEM
+// =============================================
+
+(function () {
+
+    const pageTitles = {
+        dashboard: "Security Dashboard",
+        chatbot: "AI Assistant",
+        "url-checker": "Phishing URL Checker",
+        "password-checker": "Password Security",
+        "email-analyzer": "Email Threat Analyzer",
+        learning: "Cybersecurity Learning Center",
+        about: "About CyberGuard AI",
+        "threat-intelligence": "Threat Intelligence",
+        "scam-detector-section": "Scam Message Detector",
+        "incident-response-section": "Incident Response Assistant"
+    };
+
+    window.showSection = function (sectionId, button = null) {
+
+        const selectedSection = document.getElementById(sectionId);
+
+        if (!selectedSection) {
+            console.error("Section not found:", sectionId);
+            return;
+        }
+
+        // Hide every section first
+        document.querySelectorAll(".main-content .section").forEach(section => {
+            section.classList.remove("active");
+            section.style.display = "none";
+        });
+
+        // Show selected section
+        selectedSection.classList.add("active");
+        selectedSection.style.display = "block";
+
+        // Reset navigation buttons
+        document.querySelectorAll(".sidebar .nav-btn").forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        if (!button) {
+            button = document.querySelector(
+                `.sidebar .nav-btn[onclick*="${sectionId}"]`
+            );
+
+            if (sectionId === "scam-detector-section") {
+                button = document.getElementById("scam-detector-nav");
+            }
+
+            if (sectionId === "incident-response-section") {
+                button = document.getElementById("incident-response-nav");
+            }
+
+            if (sectionId === "threat-intelligence") {
+                button = document.getElementById("threat-nav-btn");
+            }
+        }
+
+        if (button) button.classList.add("active");
+
+        // Update page heading
+        const title = document.getElementById("page-title");
+
+        if (title) {
+            title.textContent = pageTitles[sectionId] || "CyberGuard AI";
+        }
+
+        // Existing feature callbacks
+        if (sectionId === "dashboard" &&
+            typeof updateDashboardStats === "function") {
+            updateDashboardStats();
+        }
+
+        if (sectionId === "learning" &&
+            typeof renderLearningDashboard === "function") {
+            renderLearningDashboard();
+        }
+
+        // Refresh dynamic feature histories
+        if (sectionId === "incident-response-section" &&
+            typeof window.loadIncidentHistory === "function") {
+            window.loadIncidentHistory();
+        }
+
+    };
+
+    // Intercept all sidebar navigation clicks
+    document.addEventListener("click", function (event) {
+
+        const button = event.target.closest(".sidebar .nav-btn");
+
+        if (!button) return;
+
+        let sectionId = null;
+
+        if (button.id === "scam-detector-nav") {
+            sectionId = "scam-detector-section";
+        } else if (button.id === "incident-response-nav") {
+            sectionId = "incident-response-section";
+        } else if (button.id === "threat-nav-btn") {
+            sectionId = "threat-intelligence";
+        } else {
+            const onclick = button.getAttribute("onclick") || "";
+            const match = onclick.match(/showSection\(['"]([^'"]+)['"]/);
+
+            if (match) sectionId = match[1];
+        }
+
+        if (!sectionId) return;
+
+        event.preventDefault();
+        event.stopImmediatePropagation();
+
+        window.showSection(sectionId, button);
+
+    }, true);
+
+    // Correct dynamic navigation button classes
+    const scamButton = document.getElementById("scam-detector-nav");
+    const incidentButton = document.getElementById("incident-response-nav");
+
+    if (scamButton) scamButton.className = "nav-btn";
+    if (incidentButton) incidentButton.className = "nav-btn";
+
+    console.log("CyberGuard AI unified navigation activated.");
+
+})();
+/* ==========================================
+   CYBERGUARD AI - CYBER ATTACK SIMULATION LAB
+========================================== */
+
+(() => {
+    if (document.getElementById("attack-simulation")) return;
+
+    const sidebar = document.querySelector(".sidebar");
+    const main = document.querySelector(".main-content");
+
+    if (!sidebar || !main) return;
+
+    const nav = document.createElement("button");
+    nav.type = "button";
+    nav.className = "nav-btn";
+    nav.id = "attack-simulation-nav";
+    nav.innerHTML = '<span>🕵️</span> Attack Simulation Lab';
+    nav.setAttribute("onclick", "window.showSection('attack-simulation', this)");
+
+    const aboutButton = sidebar.querySelector('[onclick*="about"]');
+
+    if (aboutButton) {
+        aboutButton.parentNode.insertBefore(nav, aboutButton);
+    } else {
+        sidebar.appendChild(nav);
+    }
+
+    const section = document.createElement("section");
+section.id = "attack-simulation";
+    section.className = "section";
+    section.innerHTML = `
+        <div class="simulation-container">
+
+            <div class="simulation-header">
+                <div>
+                    <h2>🕵️ Cyber Attack Simulation Lab</h2>
+                    <p>Practice cybersecurity through interactive missions.</p>
+                </div>
+                <div class="simulation-level">
+                    <span>YOUR LEVEL</span>
+                    <strong id="simulation-level">Beginner</strong>
+                </div>
+            </div>
+
+            <div class="simulation-stats">
+                <div class="simulation-stat">
+                    <span>⭐ Total Points</span>
+                    <strong id="simulation-points">0</strong>
+                </div>
+                <div class="simulation-stat">
+                    <span>🎯 Missions Completed</span>
+                    <strong id="simulation-completed">0 / 3</strong>
+                </div>
+                <div class="simulation-stat">
+                    <span>🏆 Accuracy</span>
+                    <strong id="simulation-accuracy">0%</strong>
+                </div>
+            </div>
+
+            <h3 class="simulation-heading">Available Missions</h3>
+
+            <div class="simulation-missions">
+
+                <div class="simulation-mission">
+                    <span class="mission-icon">📧</span>
+                    <h3>Phishing Attack Challenge</h3>
+                    <p>Identify suspicious emails and avoid phishing traps.</p>
+                    <span class="mission-difficulty">Beginner</span>
+                    <button onclick="startCyberMission(0)">Start Mission →</button>
+                </div>
+
+                <div class="simulation-mission">
+                    <span class="mission-icon">🔐</span>
+                    <h3>Password Security Challenge</h3>
+                    <p>Learn how to identify weak password practices.</p>
+                    <span class="mission-difficulty">Beginner</span>
+                    <button onclick="startCyberMission(1)">Start Mission →</button>
+                </div>
+
+                <div class="simulation-mission">
+                    <span class="mission-icon">🌐</span>
+                    <h3>Network Intrusion Detection</h3>
+                    <p>Analyze simulated network activity and detect threats.</p>
+                    <span class="mission-difficulty">Intermediate</span>
+                    <button onclick="startCyberMission(2)">Start Mission →</button>
+                </div>
+
+            </div>
+
+            <div id="simulation-challenge" class="simulation-challenge" style="display:none;">
+                <div class="simulation-challenge-top">
+                    <span id="simulation-mission-label">MISSION</span>
+                    <button onclick="closeCyberMission()">✕ Close</button>
+                </div>
+
+                <h3 id="simulation-question"></h3>
+                <div id="simulation-options"></div>
+                <div id="simulation-feedback"></div>
+
+                <button id="simulation-next" style="display:none;"
+                    onclick="nextCyberMission()">Continue →</button>
+            </div>
+
+            <div class="simulation-footer">
+                <h3>🛡️ Cyber Security Training</h3>
+                <p>
+                    All missions use safe, simulated scenarios.
+                    No real systems or networks are attacked.
+                </p>
+            </div>
+
+        </div>
+    `;
+
+    main.appendChild(section);
+
+    const missions = [
+        {
+            title: "Phishing Attack Challenge",
+            question: "You receive an email saying your bank account will be blocked unless you click an unfamiliar link. What should you do?",
+            options: [
+                "Click the link immediately",
+                "Verify the sender and contact the bank through its official channel",
+                "Reply with your account password"
+            ],
+            answer: 1,
+            explanation: "Correct! Always verify unexpected messages through an independent official channel. Never share passwords or click suspicious links."
+        },
+        {
+            title: "Password Security Challenge",
+            question: "Which password practice provides stronger account security?",
+            options: [
+                "Use the same password everywhere",
+                "Use your birthday as a password",
+                "Use a unique, long password for every account and enable MFA"
+            ],
+            answer: 2,
+            explanation: "Correct! Unique, long passwords and multi-factor authentication make account compromise more difficult."
+        },
+        {
+            title: "Network Intrusion Detection",
+            question: "You notice repeated failed login attempts from an unfamiliar IP address. What is the safest response?",
+            options: [
+                "Ignore the activity",
+                "Investigate the logs and apply appropriate access protections",
+                "Share your login credentials with the IP owner"
+            ],
+            answer: 1,
+            explanation: "Correct! Investigate the activity, preserve logs, and apply appropriate defensive controls."
+        }
+    ];
+
+    let currentMission = 0;
+    let points = 0;
+    let completed = 0;
+    let attempts = 0;
+    let correctAnswers = 0;
+    const finished = new Set();
+
+    function updateStats() {
+        document.getElementById("simulation-points").textContent = points;
+        document.getElementById("simulation-completed").textContent =
+            completed + " / 3";
+
+        document.getElementById("simulation-accuracy").textContent =
+            attempts ? Math.round(correctAnswers / attempts * 100) + "%" : "0%";
+
+        document.getElementById("simulation-level").textContent =
+            points >= 200 ? "Cyber Expert" :
+            points >= 100 ? "Security Analyst" : "Beginner";
+    }
+
+    window.startCyberMission = function(index) {
+        currentMission = index;
+
+        const mission = missions[index];
+        const challenge = document.getElementById("simulation-challenge");
+
+        challenge.style.display = "block";
+
+        document.getElementById("simulation-mission-label").textContent =
+            "MISSION " + (index + 1);
+
+        document.getElementById("simulation-question").textContent =
+            mission.question;
+
+        document.getElementById("simulation-feedback").innerHTML = "";
+        document.getElementById("simulation-next").style.display = "none";
+
+        const options = document.getElementById("simulation-options");
+        options.innerHTML = "";
+
+        mission.options.forEach((option, i) => {
+            const button = document.createElement("button");
+            button.className = "simulation-option";
+            button.textContent = option;
+
+            button.addEventListener("click", () => {
+                if (button.disabled) return;
+
+                attempts++;
+
+                const allOptions = options.querySelectorAll("button");
+                allOptions.forEach(item => item.disabled = true);
+
+                if (i === mission.answer) {
+                    correctAnswers++;
+                    points += finished.has(index) ? 0 : 100;
+
+                    if (!finished.has(index)) {
+                        finished.add(index);
+                        completed++;
+                    }
+
+                    document.getElementById("simulation-feedback").innerHTML =
+                        '<div class="simulation-correct">✅ Correct Answer! +100 Points</div><p>' +
+                        mission.explanation + '</p>';
+                } else {
+                    document.getElementById("simulation-feedback").innerHTML =
+                        '<div class="simulation-wrong">❌ Incorrect Answer</div><p>' +
+                        mission.explanation + '</p>';
+                }
+
+                updateStats();
+
+                document.getElementById("simulation-next").style.display =
+                    "inline-block";
+
+                button.classList.add(
+                    i === mission.answer ? "correct-option" : "wrong-option"
+                );
+
+                allOptions[mission.answer].classList.add("correct-option");
+            });
+
+            options.appendChild(button);
+        });
+
+        challenge.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+
+    window.nextCyberMission = function() {
+        closeCyberMission();
+    };
+
+    window.closeCyberMission = function() {
+        document.getElementById("simulation-challenge").style.display = "none";
+    };
+
+    updateStats();
+})();
